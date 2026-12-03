@@ -1,0 +1,12 @@
+/* Single-card auth pages (forgot / reset password). Builds on auth.css:
+   the same rounded stage as the login page, with one column. */
+
+.cc-auth-stage.simple-mode {
+    width: min(500px, 100%);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.cc-auth-stage.simple-mode .cc-auth-card {
+    border-left: 0;
+}

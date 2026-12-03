@@ -1,0 +1,234 @@
+[
+  {
+    "id": "k001",
+    "title": "Software Developer",
+    "description": "Designs, builds and maintains software applications.",
+    "domain": "computer_science",
+    "related_domains": [
+      "electronics",
+      "electrical",
+      "other"
+    ],
+    "skills": [
+      "programming",
+      "data_structures",
+      "algorithms",
+      "database"
+    ],
+    "education": "Bachelor's in Computer Science or related field",
+    "experience": "Entry level to senior",
+    "industry": "Technology"
+  },
+  {
+    "id": "k002",
+    "title": "Web Developer",
+    "description": "Builds websites and web applications for users and businesses.",
+    "domain": "computer_science",
+    "related_domains": [
+      "other"
+    ],
+    "skills": [
+      "web_development",
+      "programming",
+      "database"
+    ],
+    "education": "Bachelor's degree or equivalent practical portfolio",
+    "experience": "Entry level to senior",
+    "industry": "Technology"
+  },
+  {
+    "id": "k003",
+    "title": "Data Analyst",
+    "description": "Turns raw data into insights that support decisions.",
+    "domain": "computer_science",
+    "related_domains": [
+      "biotech",
+      "chemical",
+      "other"
+    ],
+    "skills": [
+      "programming",
+      "database"
+    ],
+    "education": "Bachelor's in a quantitative field",
+    "experience": "Entry level to mid level",
+    "industry": "Technology, Finance, Healthcare"
+  },
+  {
+    "id": "k004",
+    "title": "Machine Learning Engineer",
+    "description": "Builds, trains and deploys machine learning models.",
+    "domain": "computer_science",
+    "related_domains": [
+      "electronics",
+      "biotech"
+    ],
+    "skills": [
+      "machine_learning",
+      "programming",
+      "algorithms",
+      "data_structures"
+    ],
+    "education": "Bachelor's or Master's in CS, Data Science or related field",
+    "experience": "Mid level",
+    "industry": "Technology"
+  },
+  {
+    "id": "k005",
+    "title": "Cybersecurity Analyst",
+    "description": "Protects systems and data by finding and fixing security weaknesses.",
+    "domain": "computer_science",
+    "related_domains": [
+      "electronics"
+    ],
+    "skills": [
+      "programming",
+      "database",
+      "algorithms"
+    ],
+    "education": "Bachelor's in CS or IT; security certifications helpful",
+    "experience": "Entry level to mid level",
+    "industry": "Technology, Government, Finance"
+  },
+  {
+    "id": "k006",
+    "title": "Electrical Engineer",
+    "description": "Designs and maintains electrical systems and equipment.",
+    "domain": "electrical",
+    "related_domains": [
+      "electronics"
+    ],
+    "skills": [
+      "circuit_analysis",
+      "power_systems"
+    ],
+    "education": "Bachelor's in Electrical Engineering",
+    "experience": "Entry level to senior",
+    "industry": "Energy, Manufacturing, Utilities"
+  },
+  {
+    "id": "k007",
+    "title": "Embedded Systems Engineer",
+    "description": "Develops firmware and hardware for devices and machines.",
+    "domain": "electronics",
+    "related_domains": [
+      "electrical",
+      "computer_science"
+    ],
+    "skills": [
+      "embedded_systems",
+      "programming",
+      "circuit_analysis"
+    ],
+    "education": "Bachelor's in Electronics or Computer Engineering",
+    "experience": "Entry level to senior",
+    "industry": "Electronics, Automotive, IoT"
+  },
+  {
+    "id": "k008",
+    "title": "Mechanical Design Engineer",
+    "description": "Designs and tests mechanical parts and systems.",
+    "domain": "mechanical",
+    "related_domains": [
+      "civil",
+      "aeronautical"
+    ],
+    "skills": [
+      "cad",
+      "mechanics",
+      "design"
+    ],
+    "education": "Bachelor's in Mechanical Engineering",
+    "experience": "Entry level to senior",
+    "industry": "Manufacturing, Automotive"
+  },
+  {
+    "id": "k009",
+    "title": "Civil / Structural Engineer",
+    "description": "Plans and oversees the design and construction of structures.",
+    "domain": "civil",
+    "related_domains": [
+      "mechanical"
+    ],
+    "skills": [
+      "structural_analysis",
+      "surveying",
+      "project_management"
+    ],
+    "education": "Bachelor's in Civil Engineering",
+    "experience": "Entry level to senior",
+    "industry": "Construction, Infrastructure"
+  },
+  {
+    "id": "k010",
+    "title": "Chemical Process Engineer",
+    "description": "Optimizes industrial processes for safety, quality and efficiency.",
+    "domain": "chemical",
+    "related_domains": [
+      "biotech",
+      "mechanical"
+    ],
+    "skills": [
+      "process_engineering",
+      "thermodynamics",
+      "safety"
+    ],
+    "education": "Bachelor's in Chemical Engineering",
+    "experience": "Entry level to senior",
+    "industry": "Chemicals, Energy, Pharmaceuticals"
+  },
+  {
+    "id": "k011",
+    "title": "Biotechnology Research Associate",
+    "description": "Supports laboratory research and product development.",
+    "domain": "biotech",
+    "related_domains": [
+      "chemical",
+      "computer_science"
+    ],
+    "skills": [
+      "lab_techniques",
+      "biology"
+    ],
+    "education": "Bachelor's or Master's in Biotechnology",
+    "experience": "Entry level to mid level",
+    "industry": "Pharmaceuticals, Healthcare, Research"
+  },
+  {
+    "id": "k012",
+    "title": "Aerospace Engineer",
+    "description": "Designs and analyzes aircraft and related systems.",
+    "domain": "aeronautical",
+    "related_domains": [
+      "mechanical"
+    ],
+    "skills": [
+      "aerodynamics",
+      "mechanics",
+      "mathematics"
+    ],
+    "education": "Bachelor's in Aeronautical or Aerospace Engineering",
+    "experience": "Entry level to senior",
+    "industry": "Aerospace, Defense"
+  },
+  {
+    "id": "k013",
+    "title": "Project Manager",
+    "description": "Plans, coordinates and delivers projects on time and within scope.",
+    "domain": "other",
+    "related_domains": [
+      "computer_science",
+      "mechanical",
+      "civil",
+      "electrical",
+      "chemical"
+    ],
+    "skills": [
+      "project_management",
+      "communication"
+    ],
+    "education": "Bachelor's degree; project management certification helpful",
+    "experience": "Mid level to senior",
+    "industry": "Multiple industries"
+  }
+]

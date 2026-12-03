@@ -1,0 +1,29 @@
+{% extends "emails/_layout.html" %}
+{% block emoji %}🎉{% endblock %}
+{% block heading %}Welcome aboard, {{ username }}!{% endblock %}
+{% block content %}
+<p style="margin:0 0 18px;text-align:center;">We're thrilled to have you. Career Compass helps you find your path: explore career paths, find courses, take aptitude tests, practise coding and chat with the AI advisor.</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;">
+  {% for icon, title, text in [('🧭','Career paths','Explore careers and what they need.'),('📚','Courses & recommendations','Courses picked to match your profile.'),('💻','Code practice','Solve problems in Python, JavaScript, Java and C.')] %}
+  <tr><td style="padding:8px 0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1b1836;border-radius:12px;"><tr>
+      <td style="width:52px;padding:14px 0 14px 16px;font-size:24px;" valign="top">{{ icon }}</td>
+      <td style="padding:14px 16px;"><strong style="color:#ffffff;">{{ title }}</strong><br><span style="color:#a9a6d6;font-size:14px;">{{ text }}</span></td>
+    </tr></table>
+  </td></tr>
+  {% endfor %}
+</table>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:#1f1c40;border:1px solid #4c3fa8;border-radius:12px;"><tr>
+  <td style="padding:14px 16px;color:#e4e2ff;font-size:14px;text-align:center;"><strong style="color:#ffffff;">One more step:</strong> sign in, open <em>Account &amp; Privacy</em> and verify your email. We send the code when you ask for it.</td>
+</tr></table>
+
+{% if login_url %}
+<table role="presentation" align="center" cellpadding="0" cellspacing="0"><tr>
+  <td style="border-radius:12px;background:#8b5cf6;background-image:linear-gradient(135deg,#8b5cf6,#6366f1);">
+    <a href="{{ login_url }}" style="display:inline-block;padding:14px 30px;color:#ffffff;font-weight:700;text-decoration:none;font-size:15px;">Start exploring &rarr;</a>
+  </td>
+</tr></table>
+{% endif %}
+{% endblock %}

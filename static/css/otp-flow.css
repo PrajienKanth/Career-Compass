@@ -1,0 +1,140 @@
+/* Password recovery flow: progress steps, OTP boxes, strength meter.
+   Builds on auth.css / auth-simple.css. Motion is disabled for users
+   who prefer reduced motion (see the media query at the bottom). */
+
+.flow-card { animation: flowIn .6s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes flowIn {
+    from { opacity: 0; transform: translateY(24px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- progress ---------- */
+.flow-steps {
+    list-style: none; display: flex; justify-content: space-between;
+    margin: 0 0 22px; padding: 0; position: relative; gap: 8px;
+}
+.flow-steps::before {
+    content: ""; position: absolute; left: 8%; right: 8%; top: 15px;
+    height: 2px; background: rgba(255,255,255,.12); z-index: 0;
+}
+.flow-step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; z-index: 1; }
+.flow-step-dot {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 13px; font-weight: 700; color: rgba(255,255,255,.6);
+    background: #1c1830; border: 2px solid rgba(255,255,255,.15);
+    transition: all .4s ease;
+}
+.flow-step-label { font-size: 11px; color: rgba(255,255,255,.55); letter-spacing: .02em; }
+.flow-step.is-active .flow-step-dot {
+    color: #fff; border-color: var(--primary, #8b5cf6); background: var(--primary, #8b5cf6);
+    box-shadow: 0 0 0 0 rgba(139,92,246,.6); animation: stepPulse 2s infinite;
+}
+.flow-step.is-active .flow-step-label { color: #fff; }
+.flow-step.is-done .flow-step-dot {
+    background: var(--success, #22c55e); border-color: var(--success, #22c55e); color: #fff;
+    animation: popIn .45s cubic-bezier(.3,1.6,.5,1) both;
+}
+@keyframes stepPulse {
+    0% { box-shadow: 0 0 0 0 rgba(139,92,246,.55); }
+    70% { box-shadow: 0 0 0 12px rgba(139,92,246,0); }
+    100% { box-shadow: 0 0 0 0 rgba(139,92,246,0); }
+}
+@keyframes popIn { from { transform: scale(.4); } to { transform: scale(1); } }
+
+/* ---------- hero icon ---------- */
+.flow-hero { position: relative; width: 72px; height: 72px; margin: 0 auto 14px; display: grid; place-items: center; }
+.flow-hero-icon {
+    width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center;
+    font-size: 22px; color: #fff;
+    background: linear-gradient(135deg, var(--primary, #8b5cf6), #6366f1);
+    animation: floaty 3.6s ease-in-out infinite;
+}
+.flow-hero-ring {
+    position: absolute; inset: 0; border-radius: 22px;
+    border: 2px solid var(--primary, #8b5cf6); opacity: 0; animation: ring 2.6s ease-out infinite;
+}
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes ring { 0% { transform: scale(.8); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+
+.flow-title { text-align: center; }
+.flow-card .cc-auth-card-subtitle { text-align: center; }
+.flow-email { color: #fff; word-break: break-all; }
+
+/* ---------- OTP boxes ---------- */
+.otp-boxes { display: flex; justify-content: center; gap: 10px; margin: 10px 0 4px; }
+.flow-card .cc-auth-card-subtitle { margin-bottom: 18px; }
+.otp-boxes[hidden] { display: none; }
+.cc-auth-form .otp-boxes input.otp-box {
+    display: block; width: 48px !important; height: 58px !important; border-radius: 14px;
+    flex: 0 0 auto; box-sizing: border-box; padding: 0 !important; min-width: 0; text-align: center; font-size: 24px; font-weight: 700;
+    color: #fff !important; background: rgba(255,255,255,.06) !important; border: 2px solid rgba(255,255,255,.14) !important; outline: none; caret-color: var(--primary, #8b5cf6);
+    transition: border-color .2s, box-shadow .2s, transform .2s, background .2s;
+}
+.cc-auth-form .otp-boxes input.otp-box:focus { border-color: var(--primary, #8b5cf6) !important; box-shadow: 0 0 0 4px rgba(139,92,246,.25); transform: translateY(-2px); }
+.cc-auth-form .otp-boxes input.otp-box.is-filled { border-color: rgba(139,92,246,.7) !important; background: rgba(139,92,246,.12) !important; animation: popIn .25s ease both; }
+.cc-auth-form .otp-boxes.is-error input.otp-box { border-color: var(--danger, #ef4444) !important; background: rgba(239,68,68,.1) !important; }
+.otp-boxes.is-error { animation: shake .45s; }
+.cc-auth-form .otp-boxes.is-success input.otp-box { border-color: var(--success, #22c55e) !important; background: rgba(34,197,94,.12) !important; animation: popIn .4s ease both; }
+@keyframes shake { 10%,90% { transform: translateX(-2px); } 20%,80% { transform: translateX(4px); } 30%,50%,70% { transform: translateX(-7px); } 40%,60% { transform: translateX(7px); } }
+
+/* when JS builds the boxes, hide the plain field visually (kept for a11y / no-JS) */
+.otp-field.js-ready .otp-real-input { position: absolute; opacity: 0; pointer-events: none; height: 1px; width: 1px; }
+.otp-field .otp-real-input { text-align: center; letter-spacing: .4em; font-size: 20px; }
+.otp-error { justify-content: center; margin-top: 8px; }
+
+.otp-timer { text-align: center; font-size: 13px; color: rgba(255,255,255,.7); margin: 10px 0 16px; }
+.otp-timer.is-low strong { color: var(--warning, #f59e0b); }
+.otp-timer.is-expired strong { color: var(--danger, #ef4444); }
+.otp-bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); margin-top: 8px; overflow: hidden; }
+.otp-bar span { display: block; height: 100%; width: 100%; transform-origin: left;
+    background: linear-gradient(90deg, var(--primary, #8b5cf6), #6366f1); transition: transform 1s linear; }
+
+.otp-resend { text-align: center; margin-top: 14px; font-size: 13px; color: rgba(255,255,255,.65); }
+.otp-resend-btn { background: none; border: 0; padding: 0 0 0 4px; font: inherit; font-weight: 600;
+    color: var(--primary, #8b5cf6); cursor: pointer; }
+.otp-resend-btn:disabled { color: rgba(255,255,255,.4); cursor: not-allowed; }
+.otp-resend-btn:not(:disabled):hover { text-decoration: underline; }
+
+/* ---------- password meter + rules ---------- */
+.pw-meter { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; }
+.pw-meter[hidden], .pw-rules[hidden] { display: none; }
+.pw-meter-track { flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,.1); overflow: hidden; }
+.pw-meter-track span { display: block; height: 100%; width: 0; border-radius: 6px;
+    background: var(--danger, #ef4444); transition: width .35s ease, background .35s ease; }
+.pw-meter-label { font-size: 12px; min-width: 64px; text-align: right; color: rgba(255,255,255,.75); }
+.pw-rules { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 12px; }
+.pw-rules li { color: rgba(255,255,255,.5); transition: color .25s; }
+.pw-rules li::before { content: "\25CB"; margin-right: 6px; }
+.pw-rules li.ok { color: var(--success, #22c55e); }
+.pw-rules li.ok::before { content: "\2713"; font-weight: 700; }
+
+.pw-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 0;
+    color: rgba(255,255,255,.6); cursor: pointer; padding: 6px; }
+.pw-toggle:hover { color: #fff; }
+.cc-auth-input-wrap.has-toggle .cc-auth-input { padding-right: 42px; }
+
+/* ---------- submit loading ---------- */
+.flow-submit { position: relative; }
+.flow-spinner { display: none; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px;
+    border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+.flow-submit.is-loading .cc-auth-submit-content { opacity: 0; }
+.flow-submit.is-loading .flow-spinner { display: block; }
+.flow-submit.is-loading { pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 420px) {
+    .cc-auth-form .otp-boxes input.otp-box {
+    display: block; width: 48px !important; height: 58px !important; border-radius: 14px; width: 40px; height: 52px; font-size: 21px; }
+    .otp-boxes { gap: 7px; }
+    .pw-rules { grid-template-columns: 1fr; }}
+
+@media (prefers-reduced-motion: reduce) {
+    .flow-card,
+.flow-hero-icon,
+.flow-hero-ring,
+.flow-step-dot,
+.otp-box,
+.otp-boxes,
+.flow-spinner { animation: none !important; }
+    .otp-bar span, .pw-meter-track span { transition: none !important; }}

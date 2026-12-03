@@ -1,0 +1,208 @@
+[
+  {
+    "id": "p1",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "topic": "Arrays",
+    "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Each input has exactly one solution, and you may not use the same element twice.",
+    "example": "Input: nums = [2,7,11,15], target = 9\nOutput: [0,1]\nExplanation: nums[0] + nums[1] == 9, so return [0, 1].",
+    "test_cases": [
+      {
+        "input": {
+          "nums": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "target": 9
+        },
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "input": {
+          "nums": [
+            3,
+            2,
+            4
+          ],
+          "target": 6
+        },
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "input": {
+          "nums": [
+            3,
+            3
+          ],
+          "target": 6
+        },
+        "expected": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "title": "Reverse String",
+    "difficulty": "Easy",
+    "topic": "Strings",
+    "description": "Write a function that reverses a string. The input string is given as an array of characters s.",
+    "example": "Input: s = ['h','e','l','l','o']\nOutput: ['o','l','l','e','h']",
+    "test_cases": [
+      {
+        "input": {
+          "s": [
+            "h",
+            "e",
+            "l",
+            "l",
+            "o"
+          ]
+        },
+        "expected": [
+          "o",
+          "l",
+          "l",
+          "e",
+          "h"
+        ]
+      },
+      {
+        "input": {
+          "s": [
+            "H",
+            "a",
+            "n",
+            "n",
+            "a",
+            "h"
+          ]
+        },
+        "expected": [
+          "h",
+          "a",
+          "n",
+          "n",
+          "a",
+          "H"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "title": "FizzBuzz",
+    "difficulty": "Easy",
+    "topic": "Math",
+    "description": "Return a list of strings for the numbers 1 to n. For multiples of three use 'Fizz', for multiples of five use 'Buzz', and for multiples of both use 'FizzBuzz'. Otherwise use the number as a string.",
+    "example": "Input: n = 5\nOutput: ['1','2','Fizz','4','Buzz']",
+    "test_cases": [
+      {
+        "input": {
+          "n": 5
+        },
+        "expected": [
+          "1",
+          "2",
+          "Fizz",
+          "4",
+          "Buzz"
+        ]
+      },
+      {
+        "input": {
+          "n": 15
+        },
+        "expected": [
+          "1",
+          "2",
+          "Fizz",
+          "4",
+          "Buzz",
+          "Fizz",
+          "7",
+          "8",
+          "Fizz",
+          "Buzz",
+          "11",
+          "Fizz",
+          "13",
+          "14",
+          "FizzBuzz"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p4",
+    "title": "Palindrome Number",
+    "difficulty": "Easy",
+    "topic": "Math",
+    "description": "Given an integer x, return true if x is a palindrome integer. An integer is a palindrome when it reads the same backward as forward.",
+    "example": "Input: x = 121\nOutput: true\nInput: x = -121\nOutput: false\nExplanation: -121 reads as 121- from right to left, so it is not a palindrome.",
+    "test_cases": [
+      {
+        "input": {
+          "x": 121
+        },
+        "expected": true
+      },
+      {
+        "input": {
+          "x": -121
+        },
+        "expected": false
+      },
+      {
+        "input": {
+          "x": 10
+        },
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "p5",
+    "title": "Valid Parentheses",
+    "difficulty": "Medium",
+    "topic": "Stacks",
+    "description": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Open brackets must be closed by the same type of bracket, and in the correct order.",
+    "example": "Input: s = '()[]{}'\nOutput: true\nInput: s = '(]'\nOutput: false",
+    "test_cases": [
+      {
+        "input": {
+          "s": "()"
+        },
+        "expected": true
+      },
+      {
+        "input": {
+          "s": "()[]{}"
+        },
+        "expected": true
+      },
+      {
+        "input": {
+          "s": "(]"
+        },
+        "expected": false
+      },
+      {
+        "input": {
+          "s": "([)]"
+        },
+        "expected": false
+      }
+    ]
+  }
+]

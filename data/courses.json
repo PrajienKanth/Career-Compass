@@ -1,0 +1,438 @@
+[
+  {
+    "id": "c001",
+    "title": "Python Programming Fundamentals",
+    "institution": "Career Compass Learning Library",
+    "description": "Learn Python syntax, control flow, functions and basic problem solving with hands-on exercises.",
+    "duration": "6 weeks",
+    "level": "Beginner",
+    "domain": "computer_science",
+    "related_domains": [
+      "electronics",
+      "electrical",
+      "biotech",
+      "other"
+    ],
+    "skills": [
+      "programming",
+      "algorithms"
+    ]
+  },
+  {
+    "id": "c002",
+    "title": "Data Structures and Algorithms Essentials",
+    "institution": "Career Compass Learning Library",
+    "description": "Arrays, linked lists, stacks, queues, trees, graphs, sorting and searching, with complexity analysis.",
+    "duration": "8 weeks",
+    "level": "Intermediate",
+    "domain": "computer_science",
+    "related_domains": [
+      "electronics",
+      "other"
+    ],
+    "skills": [
+      "data_structures",
+      "algorithms",
+      "programming"
+    ]
+  },
+  {
+    "id": "c003",
+    "title": "Database Design and SQL",
+    "institution": "Career Compass Learning Library",
+    "description": "Relational modelling, normalization, and writing SQL queries for real-world datasets.",
+    "duration": "5 weeks",
+    "level": "Beginner",
+    "domain": "computer_science",
+    "related_domains": [
+      "other",
+      "biotech"
+    ],
+    "skills": [
+      "database",
+      "programming"
+    ]
+  },
+  {
+    "id": "c004",
+    "title": "Web Development with HTML, CSS and JavaScript",
+    "institution": "Career Compass Learning Library",
+    "description": "Build responsive websites and interactive pages from scratch.",
+    "duration": "7 weeks",
+    "level": "Beginner",
+    "domain": "computer_science",
+    "related_domains": [
+      "electronics",
+      "other"
+    ],
+    "skills": [
+      "web_development",
+      "programming"
+    ]
+  },
+  {
+    "id": "c005",
+    "title": "Full-Stack Web Applications with Flask",
+    "institution": "Career Compass Learning Library",
+    "description": "Build and deploy a database-backed web application with authentication.",
+    "duration": "8 weeks",
+    "level": "Intermediate",
+    "domain": "computer_science",
+    "related_domains": [
+      "other"
+    ],
+    "skills": [
+      "web_development",
+      "database",
+      "programming"
+    ]
+  },
+  {
+    "id": "c006",
+    "title": "Machine Learning Foundations",
+    "institution": "Career Compass Learning Library",
+    "description": "Supervised and unsupervised learning, model evaluation, and practical workflows in Python.",
+    "duration": "9 weeks",
+    "level": "Intermediate",
+    "domain": "computer_science",
+    "related_domains": [
+      "electronics",
+      "biotech",
+      "other"
+    ],
+    "skills": [
+      "machine_learning",
+      "programming",
+      "algorithms"
+    ]
+  },
+  {
+    "id": "c007",
+    "title": "Introduction to Data Analysis",
+    "institution": "Career Compass Learning Library",
+    "description": "Clean, explore and visualize data to answer practical questions.",
+    "duration": "5 weeks",
+    "level": "Beginner",
+    "domain": "computer_science",
+    "related_domains": [
+      "biotech",
+      "chemical",
+      "other"
+    ],
+    "skills": [
+      "programming",
+      "database"
+    ]
+  },
+  {
+    "id": "c008",
+    "title": "Cybersecurity Basics",
+    "institution": "Career Compass Learning Library",
+    "description": "Threats, secure coding habits, authentication, encryption and incident basics.",
+    "duration": "6 weeks",
+    "level": "Beginner",
+    "domain": "computer_science",
+    "related_domains": [
+      "electronics",
+      "other"
+    ],
+    "skills": [
+      "programming",
+      "database"
+    ]
+  },
+  {
+    "id": "c009",
+    "title": "Circuit Analysis Fundamentals",
+    "institution": "Career Compass Learning Library",
+    "description": "Ohm's and Kirchhoff's laws, network theorems, and AC/DC circuit analysis.",
+    "duration": "6 weeks",
+    "level": "Beginner",
+    "domain": "electrical",
+    "related_domains": [
+      "electronics"
+    ],
+    "skills": [
+      "circuit_analysis"
+    ]
+  },
+  {
+    "id": "c010",
+    "title": "Power Systems Overview",
+    "institution": "Career Compass Learning Library",
+    "description": "Generation, transmission, distribution and protection concepts.",
+    "duration": "8 weeks",
+    "level": "Intermediate",
+    "domain": "electrical",
+    "related_domains": [
+      "electronics"
+    ],
+    "skills": [
+      "power_systems",
+      "circuit_analysis"
+    ]
+  },
+  {
+    "id": "c011",
+    "title": "Digital Electronics and Embedded Systems",
+    "institution": "Career Compass Learning Library",
+    "description": "Logic design, microcontrollers and writing firmware in C.",
+    "duration": "8 weeks",
+    "level": "Intermediate",
+    "domain": "electronics",
+    "related_domains": [
+      "electrical",
+      "computer_science"
+    ],
+    "skills": [
+      "embedded_systems",
+      "programming",
+      "circuit_analysis"
+    ]
+  },
+  {
+    "id": "c012",
+    "title": "Signals and Communication Basics",
+    "institution": "Career Compass Learning Library",
+    "description": "Signals, systems, modulation and the fundamentals of communication.",
+    "duration": "7 weeks",
+    "level": "Intermediate",
+    "domain": "electronics",
+    "related_domains": [
+      "electrical"
+    ],
+    "skills": [
+      "signal_processing",
+      "mathematics"
+    ]
+  },
+  {
+    "id": "c013",
+    "title": "Engineering Mechanics and Design",
+    "institution": "Career Compass Learning Library",
+    "description": "Statics, dynamics and the basics of mechanical design thinking.",
+    "duration": "6 weeks",
+    "level": "Beginner",
+    "domain": "mechanical",
+    "related_domains": [
+      "civil",
+      "aeronautical"
+    ],
+    "skills": [
+      "mechanics",
+      "cad"
+    ]
+  },
+  {
+    "id": "c014",
+    "title": "CAD Modelling for Engineers",
+    "institution": "Career Compass Learning Library",
+    "description": "Create 3D parts, assemblies and technical drawings.",
+    "duration": "5 weeks",
+    "level": "Beginner",
+    "domain": "mechanical",
+    "related_domains": [
+      "civil",
+      "aeronautical",
+      "chemical"
+    ],
+    "skills": [
+      "cad",
+      "design"
+    ]
+  },
+  {
+    "id": "c015",
+    "title": "Thermodynamics and Heat Transfer",
+    "institution": "Career Compass Learning Library",
+    "description": "Laws of thermodynamics, cycles and heat-transfer modes with worked problems.",
+    "duration": "8 weeks",
+    "level": "Intermediate",
+    "domain": "mechanical",
+    "related_domains": [
+      "chemical",
+      "aeronautical"
+    ],
+    "skills": [
+      "thermodynamics",
+      "mathematics"
+    ]
+  },
+  {
+    "id": "c016",
+    "title": "Structural Analysis Basics",
+    "institution": "Career Compass Learning Library",
+    "description": "Loads, reactions, shear and bending moments, and simple frame analysis.",
+    "duration": "8 weeks",
+    "level": "Intermediate",
+    "domain": "civil",
+    "related_domains": [
+      "mechanical"
+    ],
+    "skills": [
+      "structural_analysis",
+      "mechanics"
+    ]
+  },
+  {
+    "id": "c017",
+    "title": "Surveying and Construction Planning",
+    "institution": "Career Compass Learning Library",
+    "description": "Field measurement basics and planning construction projects.",
+    "duration": "6 weeks",
+    "level": "Beginner",
+    "domain": "civil",
+    "related_domains": [
+      "mechanical"
+    ],
+    "skills": [
+      "surveying",
+      "project_management"
+    ]
+  },
+  {
+    "id": "c018",
+    "title": "Chemical Process Fundamentals",
+    "institution": "Career Compass Learning Library",
+    "description": "Material and energy balances and common unit operations.",
+    "duration": "7 weeks",
+    "level": "Beginner",
+    "domain": "chemical",
+    "related_domains": [
+      "biotech",
+      "mechanical"
+    ],
+    "skills": [
+      "process_engineering",
+      "thermodynamics"
+    ]
+  },
+  {
+    "id": "c019",
+    "title": "Process Safety and Quality Basics",
+    "institution": "Career Compass Learning Library",
+    "description": "Hazard identification, safe operating practices and quality systems.",
+    "duration": "4 weeks",
+    "level": "Beginner",
+    "domain": "chemical",
+    "related_domains": [
+      "biotech"
+    ],
+    "skills": [
+      "process_engineering",
+      "safety"
+    ]
+  },
+  {
+    "id": "c020",
+    "title": "Molecular Biology and Lab Techniques",
+    "institution": "Career Compass Learning Library",
+    "description": "DNA, RNA and protein basics with core laboratory methods.",
+    "duration": "7 weeks",
+    "level": "Beginner",
+    "domain": "biotech",
+    "related_domains": [
+      "chemical"
+    ],
+    "skills": [
+      "lab_techniques",
+      "biology"
+    ]
+  },
+  {
+    "id": "c021",
+    "title": "Bioinformatics with Python",
+    "institution": "Career Compass Learning Library",
+    "description": "Analyze biological sequence data using Python.",
+    "duration": "6 weeks",
+    "level": "Intermediate",
+    "domain": "biotech",
+    "related_domains": [
+      "computer_science"
+    ],
+    "skills": [
+      "programming",
+      "biology",
+      "machine_learning"
+    ]
+  },
+  {
+    "id": "c022",
+    "title": "Aerodynamics and Flight Mechanics",
+    "institution": "Career Compass Learning Library",
+    "description": "Lift, drag, airfoils and the principles of aircraft performance.",
+    "duration": "8 weeks",
+    "level": "Intermediate",
+    "domain": "aeronautical",
+    "related_domains": [
+      "mechanical"
+    ],
+    "skills": [
+      "aerodynamics",
+      "mathematics",
+      "mechanics"
+    ]
+  },
+  {
+    "id": "c023",
+    "title": "Project Management Essentials",
+    "institution": "Career Compass Learning Library",
+    "description": "Plan, schedule and deliver projects with teams.",
+    "duration": "4 weeks",
+    "level": "Beginner",
+    "domain": "other",
+    "related_domains": [
+      "computer_science",
+      "mechanical",
+      "civil",
+      "electrical",
+      "chemical"
+    ],
+    "skills": [
+      "project_management",
+      "communication"
+    ]
+  },
+  {
+    "id": "c024",
+    "title": "Communication and Interview Skills",
+    "institution": "Career Compass Learning Library",
+    "description": "Write clearly, present confidently, and prepare for interviews.",
+    "duration": "3 weeks",
+    "level": "Beginner",
+    "domain": "other",
+    "related_domains": [
+      "computer_science",
+      "mechanical",
+      "civil",
+      "electrical",
+      "electronics",
+      "chemical",
+      "biotech",
+      "aeronautical"
+    ],
+    "skills": [
+      "communication",
+      "interview_skills"
+    ]
+  },
+  {
+    "id": "c025",
+    "title": "Mathematics for Engineering and Data",
+    "institution": "Career Compass Learning Library",
+    "description": "Linear algebra, calculus and probability refreshers for technical careers.",
+    "duration": "6 weeks",
+    "level": "Beginner",
+    "domain": "other",
+    "related_domains": [
+      "computer_science",
+      "electrical",
+      "electronics",
+      "mechanical",
+      "aeronautical"
+    ],
+    "skills": [
+      "mathematics"
+    ]
+  }
+]

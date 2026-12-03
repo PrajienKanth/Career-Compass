@@ -1,0 +1,59 @@
+{% extends "_auth_flow.html" %}
+
+{% block flow_steps %}{% endblock %}
+{% block flow_footer %}
+<div class="cc-auth-switch"><a href="{{ url_for('account') }}" class="cc-auth-switch-link">Back to account</a></div>
+{% endblock %}
+
+{% block flow_icon %}<i class="fa-regular fa-envelope-open"></i>{% endblock %}
+{% block flow_title %}Verify your email{% endblock %}
+{% block flow_subtitle %}We sent a 6-digit code to <strong class="flow-email">{{ masked_email }}</strong>. Enter it below.{% endblock %}
+
+{% block flow_body %}
+<form method="POST" action="{{ url_for('verify_email_code') }}" class="cc-auth-form" id="otpForm"
+      data-flow-form data-otp-form data-ttl="{{ ttl_seconds }}" novalidate>
+
+    {{ form.hidden_tag() }}
+
+    {# The real field stays in the DOM, so the page also works without JavaScript. #}
+    <div class="cc-auth-field otp-field">
+        <label class="cc-auth-label" for="{{ form.code.id }}">Verification code</label>
+        {{ form.code(
+            class="cc-auth-input otp-real-input" ~ (" is-invalid" if form.code.errors else ""),
+            placeholder="123456",
+            autocomplete="one-time-code",
+            inputmode="numeric",
+            maxlength="16",
+            id=form.code.id
+        ) }}
+        <div class="otp-boxes" id="otpBoxes" hidden aria-hidden="false"></div>
+        {% for error in form.code.errors %}
+        <div class="cc-auth-error otp-error" role="alert"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</div>
+        {% endfor %}
+    </div>
+
+    <div class="otp-timer" aria-live="polite">
+        <i class="fa-regular fa-clock"></i>
+        Code expires in <strong id="otpCountdown">{{ '%d:%02d'|format(ttl_seconds // 60, ttl_seconds % 60) }}</strong>
+        <div class="otp-bar"><span id="otpBar"></span></div>
+    </div>
+
+    <button type="submit" class="cc-auth-submit flow-submit">
+        <span class="cc-auth-submit-content">
+            <span class="submit-text">Verify code</span>
+            <i class="fa-solid fa-arrow-right submit-arrow"></i>
+        </span>
+        <span class="flow-spinner" aria-hidden="true"></span>
+    </button>
+
+</form>
+
+<form method="POST" action="{{ url_for('resend_verification') }}" class="otp-resend" id="resendForm"
+      data-wait="{{ resend_wait }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span class="otp-resend-text">Didn't get it?</span>
+    <button type="submit" class="otp-resend-btn" id="resendBtn" {% if resend_wait > 0 %}disabled{% endif %}>
+        Resend code<span id="resendWait">{% if resend_wait > 0 %} in {{ resend_wait }}s{% endif %}</span>
+    </button>
+</form>
+{% endblock %}

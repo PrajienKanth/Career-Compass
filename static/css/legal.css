@@ -1,0 +1,24 @@
+.legal { max-width: 820px; margin: 0 auto; padding: 32px 16px 48px; }
+.legal-card { background: linear-gradient(160deg, #15132b, #0f0d22); border: 1px solid rgba(139,92,246,.25);
+    border-radius: 22px; padding: 32px; color: #cfcdea; line-height: 1.7; animation: legalIn .5s ease both; }
+@keyframes legalIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.legal-head h1 { margin: 0 0 4px; color: #fff; font-size: 30px; }
+.legal-meta { margin: 0 0 14px; color: #8a87b5; font-size: 13px; }
+.legal-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.legal-tabs a { padding: 8px 14px; border-radius: 999px; font-size: 13px; text-decoration: none; color: #cfcdea;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.legal-tabs a[aria-current="page"] { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
+.legal-body h2 { color: #fff; font-size: 18px; margin: 26px 0 8px; }
+.legal-body ul { padding-left: 22px; margin: 0 0 8px; list-style: disc; }
+.legal-body li { margin-bottom: 6px; }
+.legal-body a, .legal-foot a { color: #a78bfa; }
+.legal-note { padding: 12px 14px; border-radius: 12px; background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.35); font-size: 14px; }
+.legal-foot { margin-top: 30px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; color: #8a87b5; }
+.legal-back { display: block; margin-top: 10px; }
+.cc-terms { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 14px; font-size: 13px; color: rgba(255,255,255,.75); }
+.cc-terms input { margin-top: 3px; accent-color: #8b5cf6; width: 16px; height: 16px; flex: none; }
+.cc-terms a { color: #a78bfa; }
+.cc-legal-links { text-align: center; font-size: 12px; margin-top: 12px; color: rgba(255,255,255,.5); }
+.cc-legal-links a { color: rgba(255,255,255,.7); margin: 0 6px; }
+@media (max-width: 520px) { .legal-card { padding: 22px 18px; }}
+@media (prefers-reduced-motion: reduce) { .legal-card { animation: none; }}

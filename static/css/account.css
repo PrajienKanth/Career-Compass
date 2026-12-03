@@ -1,0 +1,159 @@
+/* ACCOUNT & PRIVACY  (design tokens come from style.css; global form/scrollbar rules from theme.css) */
+
+.account-page { max-width: 820px; margin: 0 auto; padding: 8px 0 56px; }
+.account-page-narrow { max-width: 560px; }
+
+/* hero */
+.account-hero {
+    position: relative; display: grid; grid-template-columns: auto 1fr; gap: 18px 20px; align-items: center;
+    padding: 24px; margin-bottom: 18px; border-radius: 22px; overflow: hidden;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(34, 211, 238, 0.07) 60%, rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(167, 139, 250, 0.22);
+}
+.account-hero::after {
+    content: ""; position: absolute; inset: -40% -10% auto auto; width: 300px; height: 300px; pointer-events: none;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.16), transparent 65%);
+    animation: accFloat 9s ease-in-out infinite;
+}
+.account-avatar {
+    width: 72px; height: 72px; border-radius: 22px; overflow: hidden; display: grid; place-items: center;
+    background: linear-gradient(135deg, #8b5cf6, #22d3ee); color: #fff; font: 700 1.8rem "Plus Jakarta Sans", sans-serif;
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.35);
+}
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-hero h1 { margin: 0 0 4px; font: 700 clamp(1.5rem, 4vw, 2rem) "Space Grotesk", sans-serif; color: var(--text); }
+.account-subtitle { margin: 0; color: var(--text-secondary); word-break: break-word; }
+.account-checks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; position: relative; z-index: 1; }
+.account-checks li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-secondary); }
+.account-checks li.ok i { color: #34d399; }
+.account-checks li.warn { border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
+.account-checks li.warn i { color: #fbbf24; }
+
+/* section pills */
+.account-tabs { position: sticky; top: 8px; z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 8px; margin-bottom: 18px; border-radius: 16px; background: rgba(13, 18, 32, 0.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border); scrollbar-width: none; }
+.account-tabs::-webkit-scrollbar { display: none; }
+.account-tabs a { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 11px; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); transition: background 0.2s, color 0.2s, transform 0.2s; }
+.account-tabs a:hover { background: rgba(139, 92, 246, 0.16); color: #fff; transform: translateY(-1px); }
+.account-tabs a.is-danger:hover { background: rgba(251, 113, 133, 0.16); color: #fda4af; }
+html { scroll-behavior: smooth; }
+.account-card { scroll-margin-top: 84px; }
+
+/* cards */
+.account-card {
+    position: relative; margin-bottom: 18px; padding: 22px; border-radius: 20px;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.account-card:hover { border-color: rgba(167, 139, 250, 0.35); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); }
+.account-card-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+.account-card-head > div { flex: 1; min-width: 0; }
+.account-card h2 { margin: 0 0 4px; font: 700 1.1rem "Plus Jakarta Sans", "Space Grotesk", sans-serif; color: var(--text); }
+.account-card p { margin: 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; word-break: break-word; }
+.account-note { margin: 0 0 14px !important; }
+.account-icon { flex: 0 0 auto; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: #c4b5fd; background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.28); }
+
+.account-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+.account-badge.ok { color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); }
+.account-badge.warn { color: #fde68a; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.32); }
+
+/* fields (backgrounds stay transparent: see theme.css) */
+.account-field { margin-bottom: 14px; }
+.account-field label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.86rem; color: var(--text); }
+.account-field input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-strong); font: inherit; transition: border-color 0.2s, box-shadow 0.2s; }
+.account-input-wrap { position: relative; }
+.account-input-wrap input { padding-right: 46px; }
+.account-eye { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--text-secondary); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.account-eye:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+.account-code { letter-spacing: 0.5em; text-align: center; font-size: 1.4rem !important; font-weight: 700; }
+
+.account-error { display: flex; gap: 6px; align-items: center; margin-top: 7px; color: #fda4af; font-size: 0.84rem; animation: accShake 0.4s; }
+
+/* strength meter */
+.account-strength { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 9px; }
+.account-strength span { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.09); transition: background 0.3s, transform 0.3s; }
+.account-strength em { grid-column: 1 / -1; font-style: normal; font-size: 0.78rem; color: var(--text-muted); }
+.account-strength[data-level="1"] span:nth-child(-n+1) { background: #fb7185; }
+.account-strength[data-level="2"] span:nth-child(-n+2) { background: #fbbf24; }
+.account-strength[data-level="3"] span:nth-child(-n+3) { background: #22d3ee; }
+.account-strength[data-level="4"] span:nth-child(-n+4) { background: #34d399; }
+
+/* buttons */
+.account-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.account-actions form { margin: 0; }
+.account-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px;
+    border-radius: 12px; border: 1px solid transparent; font: inherit; font-weight: 700; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1); box-shadow: 0 8px 22px rgba(99, 102, 241, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+.account-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(99, 102, 241, 0.42); filter: brightness(1.06); color: #fff; }
+.account-btn:active { transform: translateY(0); }
+.account-btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+.account-btn-secondary { background: transparent; border-color: var(--border-strong); box-shadow: none; color: var(--text); }
+.account-btn-secondary:hover { background: rgba(255, 255, 255, 0.06); box-shadow: none; }
+.account-btn-danger { background: linear-gradient(135deg, #fb7185, #e11d48); box-shadow: 0 8px 22px rgba(225, 29, 72, 0.3); color: #fff; }
+.account-btn.is-loading { pointer-events: none; opacity: 0.8; }
+.account-btn.is-loading::after { content: ""; width: 16px; height: 16px; margin-left: 10px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff; animation: accSpin 0.7s linear infinite; }
+
+.account-forgot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); color: var(--text-secondary); font-size: 0.88rem; }
+.account-forgot i { color: #a78bfa; }
+.account-forgot form { margin: 0; }
+.account-link { padding: 0; border: 0; background: none; color: #a78bfa; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.account-link:hover { color: #c4b5fd; }
+.account-link[disabled] { color: var(--text-muted); cursor: not-allowed; text-decoration: none; }
+
+/* danger */
+.account-danger { border-color: rgba(251, 113, 133, 0.3); background: linear-gradient(135deg, rgba(251, 113, 133, 0.06), rgba(255, 255, 255, 0.02)); }
+.account-danger:hover { border-color: rgba(251, 113, 133, 0.55); }
+.account-danger h2 { color: #fda4af; }
+.account-danger .account-icon { color: #fda4af; background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.3); }
+
+/* reveal */
+.js-reveal [data-reveal] { opacity: 0; transform: translateY(18px); }
+.js-reveal [data-reveal].is-in { opacity: 1; transform: none; transition: opacity 0.55s ease, transform 0.55s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0ms); }
+
+@keyframes accSpin { to { transform: rotate(360deg); } }
+@keyframes accShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes accFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-24px, 18px); } }
+
+@media (max-width: 576px) {
+    .account-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 20px; }
+    .account-checks { justify-content: center; }
+    .account-card { padding: 18px; }
+    .account-card-head { flex-wrap: wrap; }
+    .account-actions .account-btn, .account-actions form { width: 100%; }
+    .account-btn { width: 100%; }}
+
+@media (prefers-reduced-motion: reduce) {
+    .account-hero::after, .account-error, .account-btn.is-loading::after { animation: none; }
+    .js-reveal [data-reveal], .js-reveal [data-reveal].is-in { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }}
+
+
+/* POPUPS (change password, delete account) */
+.account-card-head > .account-btn { flex: 0 0 auto; align-self: center; }
+body.acc-modal-open { overflow: hidden; }
+.acc-modal { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 16px; }
+.acc-modal[hidden] { display: none; }
+.acc-modal-backdrop { position: absolute; inset: 0; background: rgba(5, 4, 16, 0.66); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: accFade 0.25s ease both; }
+.acc-modal-panel {
+    position: relative; width: min(480px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 24px; border-radius: 22px;
+    background: linear-gradient(160deg, rgba(34, 29, 72, 0.96), rgba(13, 12, 32, 0.97)); border: 1px solid rgba(167, 139, 250, 0.3);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); animation: accPop 0.32s cubic-bezier(.2, .9, .3, 1.15) both;
+}
+.acc-modal-danger .acc-modal-panel { border-color: rgba(251, 113, 133, 0.38); background: linear-gradient(160deg, rgba(60, 20, 38, 0.96), rgba(13, 12, 32, 0.97)); }
+.acc-modal.is-closing .acc-modal-panel { animation: accPopOut 0.2s ease both; }
+.acc-modal.is-closing .acc-modal-backdrop { animation: accFadeOut 0.2s ease both; }
+.acc-modal-head { display: flex; gap: 14px; margin: 0 28px 18px 0; }
+.acc-modal-head h2 { margin: 0 0 4px; font: 700 1.2rem "Plus Jakarta Sans", sans-serif; color: var(--text); }
+.acc-modal-head p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; }
+.acc-modal-danger h2 { color: #fda4af; }
+.acc-modal-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.2s; }
+.acc-modal-close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; transform: rotate(90deg); }
+.acc-modal .account-actions { margin-top: 4px; }
+@keyframes accFade { from { opacity: 0; } }
+@keyframes accFadeOut { to { opacity: 0; } }
+@keyframes accPop { from { opacity: 0; transform: translateY(18px) scale(0.94); } }
+@keyframes accPopOut { to { opacity: 0; transform: translateY(10px) scale(0.96); } }
+@media (max-width: 576px) { .account-card-head > .account-btn { width: 100%; } .acc-modal-panel { padding: 20px; }}
+@media (prefers-reduced-motion: reduce) { .acc-modal-backdrop, .acc-modal-panel, .acc-modal.is-closing .acc-modal-panel, .acc-modal.is-closing .acc-modal-backdrop { animation: none; }}

@@ -1,0 +1,206 @@
+/* GLOBAL THEME LAYER  (loaded last)
+   1. themed scrollbar   2. transparent form controls (never white)
+   3. logo containers    4. footer                                    */
+
+:root {
+    --cc-grad: linear-gradient(180deg, #8b5cf6, #22d3ee);
+    --cc-track: rgba(255, 255, 255, 0.04);
+}
+
+html { color-scheme: dark; }
+
+/* 1. SCROLLBAR */
+
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--cc-track); }
+::-webkit-scrollbar-thumb {
+    background: var(--cc-grad);
+    border-radius: 999px;
+    border: 3px solid #0b0a1a;
+    min-height: 44px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #a78bfa, #67e8f9); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+@supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: #8b5cf6 rgba(255, 255, 255, 0.05); }}
+
+/* 2. FORM CONTROLS: no white backgrounds, ever */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="file"]),
+textarea,
+select,
+.form-control {
+    background-color: transparent !important;
+    background-image: none;
+    color: var(--text, #f4f7ff);
+    caret-color: var(--secondary, #22d3ee);
+    color-scheme: dark;
+    border-color: var(--border-strong, rgba(255, 255, 255, 0.16));
+}
+
+select {
+    background-image:
+        linear-gradient(45deg, transparent 50%, #a7b1c5 50%),
+        linear-gradient(135deg, #a7b1c5 50%, transparent 50%);
+    background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 34px;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+select option,
+select optgroup { background: #12102a; color: #f4f7ff; }
+
+::placeholder,
+.form-control::placeholder { color: rgba(167, 177, 197, 0.6); opacity: 1; }
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+textarea:focus,
+select:focus,
+.form-control:focus {
+    background-color: rgba(139, 92, 246, 0.07) !important;
+    border-color: var(--primary-light, #a78bfa);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    color: var(--text, #f4f7ff);
+}
+
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: #8b5cf6; }
+
+/* Browser autofill paints inputs white/yellow; keep them dark. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-text-fill-color: var(--text, #f4f7ff) !important;
+    -webkit-box-shadow: 0 0 0 1000px #15122e inset !important;
+    box-shadow: 0 0 0 1000px #15122e inset !important;
+    caret-color: var(--secondary, #22d3ee);
+    transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+/* Bootstrap leftovers that default to light colours */
+input[type="file"]::file-selector-button { background: rgba(139, 92, 246, 0.18); color: #fff; border: 1px solid rgba(167, 139, 250, 0.4); border-radius: 8px; padding: 6px 12px; margin-right: 10px; cursor: pointer; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); cursor: pointer; }
+
+/* 3. LOGO */
+
+.cc-logo-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.brand-mark,
+.guest-brand-icon,
+.cc-auth-brand-icon,
+.cc-auth-brand-mark,
+.footer-logo-icon,
+.cc-loader-brand-icon,
+.error-footer-logo {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.brand-mark,
+.guest-brand-icon,
+.cc-auth-brand-icon,
+.footer-logo-icon,
+.cc-loader-brand-icon,
+.error-footer-logo { width: 38px; height: 38px; }
+.cc-auth-brand-mark { width: 64px; height: 64px; border-radius: 18px; }
+
+/* 4. FOOTER */
+
+.app-footer {
+    position: relative;
+    margin-top: auto;
+    padding: 44px clamp(20px, 4vw, 56px) 22px;
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.06), rgba(5, 8, 15, 0.82));
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+}
+
+.app-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #8b5cf6, #22d3ee, transparent);
+    background-size: 200% 100%;
+    animation: ccFooterFlow 6s linear infinite;
+}
+
+.footer-glow {
+    position: absolute;
+    width: 420px; height: 420px;
+    right: -120px; top: -220px;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.14), transparent 65%);
+    pointer-events: none;
+}
+
+.footer-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 36px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-logo { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 12px; color: #fff; }
+.footer-logo-text { font: 700 1.2rem "Plus Jakarta Sans", "Space Grotesk", sans-serif; letter-spacing: -0.01em; }
+.footer-logo-text em { font-style: normal; background: linear-gradient(90deg, #a78bfa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.footer-logo-icon { transition: transform 0.4s cubic-bezier(.2, .9, .3, 1.4); }
+.footer-logo:hover .footer-logo-icon { transform: rotate(-12deg) scale(1.08); }
+
+.footer-brand p { max-width: 340px; margin: 0 0 16px; color: rgba(255, 255, 255, 0.5); font-size: 0.9rem; line-height: 1.7; }
+
+.footer-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 0.78rem; color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.09);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.footer-col { display: flex; flex-direction: column; gap: 10px; }
+.footer-col h3 { margin: 0 0 6px; font: 700 0.78rem "Plus Jakarta Sans", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.82); }
+.footer-col a {
+    position: relative; width: fit-content;
+    color: rgba(255, 255, 255, 0.52); font-size: 0.9rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-col a::after {
+    content: ""; position: absolute; left: 0; bottom: -3px;
+    width: 100%; height: 1px; background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease;
+}
+.footer-col a:hover { color: #fff; transform: translateX(3px); }
+.footer-col a:hover::after { transform: scaleX(1); }
+
+.footer-bottom {
+    position: relative;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px;
+    max-width: 1400px; margin: 34px auto 0; padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.42); font-size: 0.82rem;
+}
+.footer-made i { color: #fb7185; margin-left: 4px; animation: ccBeat 1.6s ease-in-out infinite; }
+
+@keyframes ccFooterFlow { to { background-position: -200% 0; } }
+@keyframes ccBeat { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.25); } }
+
+@media (max-width: 900px) { .footer-inner { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; }}
+@media (max-width: 520px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: 26px 18px; } .footer-bottom { flex-direction: column; }}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-footer::before, .footer-made i { animation: none; }
+    .footer-col a, .footer-logo-icon { transition: none; }}

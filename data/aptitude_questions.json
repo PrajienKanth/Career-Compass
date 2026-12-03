@@ -1,0 +1,450 @@
+{
+  "logical": [
+    {
+      "id": 1,
+      "question": "Find the next number in the sequence: 2, 3, 5, 8, 13, ___",
+      "options": [
+        "15",
+        "18",
+        "21",
+        "24"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 2,
+      "question": "If 5 machines take 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets?",
+      "options": [
+        "100 minutes",
+        "5 minutes",
+        "20 minutes",
+        "500 minutes"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 3,
+      "question": "All A are B, and all B are C. Which statement must be true?",
+      "options": [
+        "All C are A",
+        "Some C are not B",
+        "All A are C",
+        "No A is C"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 4,
+      "question": "Which number is the odd one out: 3, 5, 11, 14, 17?",
+      "options": [
+        "3",
+        "5",
+        "14",
+        "17"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 5,
+      "question": "Find the next number: 1, 4, 9, 16, ___",
+      "options": [
+        "20",
+        "24",
+        "25",
+        "36"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 6,
+      "question": "Ravi is taller than Sam, and Sam is taller than Tina. Who is the shortest?",
+      "options": [
+        "Ravi",
+        "Sam",
+        "Tina",
+        "Cannot be determined"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 7,
+      "question": "Find the next number: 2, 6, 12, 20, 30, ___",
+      "options": [
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 8,
+      "question": "Bird is to Nest as Bee is to ___",
+      "options": [
+        "Hive",
+        "Honey",
+        "Flower",
+        "Wing"
+      ],
+      "correct_answer": "0"
+    },
+    {
+      "id": 9,
+      "question": "All engineers are graduates. Some graduates are artists. Which conclusion is certain?",
+      "options": [
+        "Some engineers are artists",
+        "All artists are engineers",
+        "No engineer is an artist",
+        "None of these conclusions is certain"
+      ],
+      "correct_answer": "3"
+    },
+    {
+      "id": 10,
+      "question": "Which is the odd one out: Apple, Mango, Potato, Banana?",
+      "options": [
+        "Apple",
+        "Mango",
+        "Potato",
+        "Banana"
+      ],
+      "correct_answer": "2"
+    }
+  ],
+  "verbal": [
+    {
+      "id": 1,
+      "question": "Choose the word most similar to 'Diligent':",
+      "options": [
+        "Lazy",
+        "Industrious",
+        "Careless",
+        "Negligent"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 2,
+      "question": "Choose the antonym of 'Scarce':",
+      "options": [
+        "Rare",
+        "Limited",
+        "Abundant",
+        "Few"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 3,
+      "question": "Choose the grammatically correct sentence:",
+      "options": [
+        "She don't know the answer.",
+        "She doesn't knows the answer.",
+        "She doesn't know the answer.",
+        "She not know the answer."
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 4,
+      "question": "He is very good ___ mathematics.",
+      "options": [
+        "in",
+        "at",
+        "on",
+        "for"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 5,
+      "question": "Choose the word most similar to 'Candid':",
+      "options": [
+        "Frank",
+        "Secretive",
+        "Rude",
+        "Shy"
+      ],
+      "correct_answer": "0"
+    },
+    {
+      "id": 6,
+      "question": "One word for 'a person who loves books':",
+      "options": [
+        "Bibliophile",
+        "Philatelist",
+        "Linguist",
+        "Historian"
+      ],
+      "correct_answer": "0"
+    },
+    {
+      "id": 7,
+      "question": "Choose the antonym of 'Expand':",
+      "options": [
+        "Grow",
+        "Contract",
+        "Stretch",
+        "Extend"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 8,
+      "question": "Choose the correctly spelt word:",
+      "options": [
+        "Acommodation",
+        "Accomodation",
+        "Accommodation",
+        "Acomodation"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 9,
+      "question": "What does the idiom 'break the ice' mean?",
+      "options": [
+        "Damage something",
+        "Start a conversation in an awkward situation",
+        "Cool a drink",
+        "End a meeting"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 10,
+      "question": "Neither of the students ___ present.",
+      "options": [
+        "were",
+        "are",
+        "was",
+        "have been"
+      ],
+      "correct_answer": "2"
+    }
+  ],
+  "quantitative": [
+    {
+      "id": 1,
+      "question": "What is 20% of 150?",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 2,
+      "question": "A car travels 150 km at 60 km/h. How long does the journey take?",
+      "options": [
+        "2 hours",
+        "2.5 hours",
+        "3 hours",
+        "3.5 hours"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 3,
+      "question": "What is the average of 10, 20, 30, 40 and 50?",
+      "options": [
+        "25",
+        "30",
+        "35",
+        "40"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 4,
+      "question": "Two numbers are in the ratio 3:5 and their sum is 40. What is the larger number?",
+      "options": [
+        "15",
+        "20",
+        "25",
+        "30"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 5,
+      "question": "What is the simple interest on 5000 at 8% per year for 2 years?",
+      "options": [
+        "600",
+        "700",
+        "800",
+        "900"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 6,
+      "question": "45 is 15% of which number?",
+      "options": [
+        "200",
+        "300",
+        "400",
+        "450"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 7,
+      "question": "A can finish a job in 10 days and B in 15 days. Working together, how many days do they need?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 8,
+      "question": "An item bought for 400 is sold for 500. What is the profit percentage?",
+      "options": [
+        "20%",
+        "22%",
+        "25%",
+        "30%"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 9,
+      "question": "What is the value of sqrt(144) + 5^2?",
+      "options": [
+        "29",
+        "37",
+        "41",
+        "169"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 10,
+      "question": "What is the angle between the hour and minute hands of a clock at 3:00?",
+      "options": [
+        "60 degrees",
+        "75 degrees",
+        "90 degrees",
+        "120 degrees"
+      ],
+      "correct_answer": "2"
+    }
+  ],
+  "technical": [
+    {
+      "id": 1,
+      "question": "What is the time complexity of binary search on a sorted array?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n log n)",
+        "O(1)"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 2,
+      "question": "Which data structure follows the LIFO principle?",
+      "options": [
+        "Queue",
+        "Stack",
+        "Array",
+        "Graph"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 3,
+      "question": "Which SQL command is used to retrieve data from a table?",
+      "options": [
+        "INSERT",
+        "UPDATE",
+        "SELECT",
+        "DELETE"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 4,
+      "question": "Which HTTP status code means 'Not Found'?",
+      "options": [
+        "200",
+        "301",
+        "404",
+        "500"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 5,
+      "question": "Which of these is NOT a principle of object-oriented programming?",
+      "options": [
+        "Encapsulation",
+        "Inheritance",
+        "Polymorphism",
+        "Compilation"
+      ],
+      "correct_answer": "3"
+    },
+    {
+      "id": 6,
+      "question": "What is the binary representation of the decimal number 10?",
+      "options": [
+        "1000",
+        "1010",
+        "1100",
+        "1001"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 7,
+      "question": "Which language is used to style web pages?",
+      "options": [
+        "HTML",
+        "CSS",
+        "SQL",
+        "Python"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 8,
+      "question": "What is the worst-case time complexity of bubble sort?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n^2)",
+        "O(n log n)"
+      ],
+      "correct_answer": "2"
+    },
+    {
+      "id": 9,
+      "question": "What does a primary key do in a relational table?",
+      "options": [
+        "Sorts the table",
+        "Uniquely identifies each row",
+        "Encrypts the data",
+        "Links two databases"
+      ],
+      "correct_answer": "1"
+    },
+    {
+      "id": 10,
+      "question": "What does 'git commit' do?",
+      "options": [
+        "Uploads code to a remote server",
+        "Records staged changes in the local repository",
+        "Deletes a branch",
+        "Downloads a repository"
+      ],
+      "correct_answer": "1"
+    }
+  ]
+}

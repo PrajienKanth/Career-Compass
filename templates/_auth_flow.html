@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{# Shared shell for the 3-step password recovery flow:
+   Email -> Verify code -> New password.
+   Child templates fill: flow_icon, flow_title, flow_subtitle, flow_body, flow_js #}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css', v='2') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth-simple.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/otp-flow.css', v='1') }}">
+{% endblock %}
+
+{% block page_content %}{% block flow_shell %}
+
+<div class="cc-auth login-mode" data-auth-page="simple">
+
+<div class="cc-auth-orb cc-auth-orb-1"></div>
+<div class="cc-auth-orb cc-auth-orb-2"></div>
+<div class="cc-auth-orb cc-auth-orb-3"></div>
+
+<div class="cc-auth-stage simple-mode">
+
+    <section class="cc-auth-card flow-card" id="flowCard">
+
+        {% block flow_steps %}
+        <ol class="flow-steps" aria-label="Password recovery progress">
+            {% for n, label in [(1, 'Email'), (2, 'Verify'), (3, 'New password')] %}
+            <li class="flow-step {{ 'is-done' if step > n else ('is-active' if step == n else '') }}"
+                {% if step == n %}aria-current="step"{% endif %}>
+                <span class="flow-step-dot">
+                    {% if step > n %}&#10003;{% else %}{{ n }}{% endif %}
+                </span>
+                <span class="flow-step-label">{{ label }}</span>
+            </li>
+            {% endfor %}
+        </ol>
+        {% endblock %}
+
+        <div class="flow-hero" aria-hidden="true">
+            <span class="flow-hero-ring"></span>
+            <span class="flow-hero-icon">{% block flow_icon %}{% endblock %}</span>
+        </div>
+
+        <h2 class="flow-title">{% block flow_title %}{% endblock %}</h2>
+
+        <p class="cc-auth-card-subtitle">{% block flow_subtitle %}{% endblock %}</p>
+
+
+        {% block flow_body %}{% endblock %}
+
+        {% block flow_footer %}
+        <div class="cc-auth-switch">
+            Remembered it?
+            <a href="{{ url_for('login') }}" class="cc-auth-switch-link">Back to sign in</a>
+        </div>
+        {% endblock %}
+
+    </section>
+
+</div>
+
+</div>
+
+{% endblock %}{% endblock %}
+
+{# Signed-in pages (e.g. verify email) render in the app shell's `content` block #}
+{% block content %}{{ self.flow_shell() }}{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/otp-flow.js', v='1') }}" defer></script>
+{% endblock %}
