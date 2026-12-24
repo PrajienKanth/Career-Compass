@@ -58,9 +58,14 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)  # needed for url_for
 
 # Configure the database
 def normalise_database_url(url):
-    """Hosts such as Render may give postgres://, which SQLAlchemy 2 does not accept."""
-    if url and url.startswith("postgres://"):
-        return "postgresql://" + url[len("postgres://"):]
+    """Name the installed PostgreSQL driver (psycopg2) in the URL.
+
+    Hosts such as Render give postgres:// or postgresql://. Without a driver name
+    SQLAlchemy picks its own default, which may not be the one installed.
+    """
+    for prefix in ("postgres://", "postgresql://"):
+        if url and url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
     return url or "sqlite:///career_compass.db"
 
 
