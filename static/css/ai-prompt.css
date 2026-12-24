@@ -1,0 +1,22 @@
+@property --cc-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.chat-input-wrap { position: relative; }
+.chat-input-wrap::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0;
+    background: conic-gradient(from var(--cc-angle), #8b5cf6, #22d3ee, #6366f1, #8b5cf6);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    transition: opacity .3s; animation: cc-spin 4s linear infinite; }
+.chat-input-wrap:focus-within::after { opacity: 1; }
+.chat-input-wrap:focus-within { box-shadow: 0 0 40px -12px rgba(139,92,246,.6); }
+.chat-input-wrap .send-button { transition: transform .25s, box-shadow .25s, opacity .25s; }
+.chat-input-wrap:not(.has-text) .send-button { opacity: .45; transform: scale(.92); }
+.chat-input-wrap.has-text .send-button { opacity: 1; transform: scale(1); animation: cc-pulse 2.2s infinite; }
+.chat-input-wrap .send-button:active { transform: scale(.88); }
+.cc-ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.45); transform: scale(0); animation: cc-ripple .6s ease-out forwards; pointer-events: none; }
+.cc-count { margin-left: auto; font-size: .74rem; color: #7f8bab; transition: color .2s; font-variant-numeric: tabular-nums; }
+.cc-count.warn { color: #fbbf24; } .cc-count.max { color: #f87171; }
+.suggestion-btn { animation: cc-rise .5s ease both; }
+.suggestion-btn:nth-child(2) { animation-delay: .08s; } .suggestion-btn:nth-child(3) { animation-delay: .16s; } .suggestion-btn:nth-child(4) { animation-delay: .24s; }
+@keyframes cc-spin { to { --cc-angle: 360deg; } }
+@keyframes cc-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(139,92,246,.5); } 50% { box-shadow: 0 0 0 8px rgba(139,92,246,0); } }
+@keyframes cc-ripple { to { transform: scale(4); opacity: 0; } }
+@keyframes cc-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .chat-input-wrap::after, .chat-input-wrap.has-text .send-button, .suggestion-btn { animation: none; }}

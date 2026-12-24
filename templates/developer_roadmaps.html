@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Developer Roadmaps — Career Compass{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/developer-roadmaps.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="rm-page">
+    <header class="rm-hero">
+        <span class="rm-eyebrow"><i class="fa-solid fa-map-location-dot"></i> Learning roadmaps</span>
+        <h1>Pick a role. <span>Follow the path.</span></h1>
+        <p>Step-by-step roadmaps for every career path. Skills you already have are ticked off from your profile.</p>
+        <div class="rm-tools">
+            <input id="rm-search" type="search" placeholder="Search roadmaps" aria-label="Search roadmaps">
+            <div class="rm-chips" role="group" aria-label="Filter by domain">
+                <button type="button" class="rm-chip active" data-domain="">All</button>
+                {% for d in domains %}<button type="button" class="rm-chip" data-domain="{{ d }}">{{ d }}</button>{% endfor %}
+            </div>
+        </div>
+    </header>
+
+    <div class="rm-grid">
+        {% for r in roadmaps %}
+        <article class="rm-card" data-domain="{{ r.domain }}" data-title="{{ r.title|lower }} {{ r.skills|join(' ')|lower }}" style="--i: {{ loop.index0 }}">
+            <div class="rm-card-top">
+                <span class="rm-domain">{{ r.domain }}</span>
+                <span class="rm-pct">{{ r.progress }}%</span>
+            </div>
+            <h2>{{ r.title }}</h2>
+            <p class="rm-desc">{{ r.description }}</p>
+            <div class="rm-bar" aria-hidden="true"><span style="--w: {{ r.progress }}%"></span></div>
+            <p class="rm-meta">{{ r.have|length }} of {{ r.skills|length }} skills in your profile</p>
+            <button type="button" class="rm-toggle" aria-expanded="false" aria-controls="rm-{{ r.id }}">
+                <span>View roadmap</span> <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="rm-panel" id="rm-{{ r.id }}"><div class="rm-panel-inner">
+                <ol class="rm-timeline">
+                    {% for st in r.stages %}
+                    <li style="--s: {{ loop.index0 }}">
+                        <span class="rm-dot">{{ loop.index }}</span>
+                        <div>
+                            <h3>{{ st.name }}</h3>
+                            <p>{{ st.text }}</p>
+                            {% if st.skills %}<div class="rm-skills">
+                                {% for k in st.skills %}<span class="rm-skill {{ 'done' if k.done }}">{% if k.done %}<i class="fa-solid fa-check"></i> {% endif %}{{ k.name|title }}</span>{% endfor %}
+                            </div>{% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ol>
+                {% if r.education %}<p class="rm-meta"><strong>Education:</strong> {{ r.education }}</p>{% endif %}
+                <a class="rm-goal" href="{{ url_for('new_career_goal', path_id=r.id) }}">Set as career goal <i class="fa-solid fa-arrow-right"></i></a>
+            </div></div>
+        </article>
+        {% endfor %}
+    </div>
+    <p class="rm-empty" hidden>No roadmaps match your search.</p>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/developer-roadmaps.js') }}"></script>
+{% endblock %}

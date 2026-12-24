@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} — Career Compass{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/goal-form.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="gf">
+    <header class="gf-hero">
+        <span class="gf-eyebrow"><i class="fa-solid fa-bullseye"></i> Career goals</span>
+        <h1>{% if is_update %}Update your <span>goal</span>{% else %}Set your <span>career goal</span>{% endif %}</h1>
+        <p>Pick a role, add a target date and we will show which skills you still need.</p>
+    </header>
+
+    <form method="POST" class="gf-layout" id="goalForm">
+        {{ form.hidden_tag() }}
+        <div class="gf-main">
+            <!-- Step 1 -->
+            <div class="gf-step">
+                <div class="gf-step-head"><span class="gf-num">1</span><div><h2>Choose a career path</h2><p>Select a role or write your own goal.</p></div></div>
+                <div class="gf-tools">
+                    <input type="search" id="gfSearch" placeholder="Search roles or skills" aria-label="Search career paths">
+                    <div class="gf-chips" role="group" aria-label="Filter paths">
+                        <button type="button" class="gf-chip on" data-filter="all">All</button>
+                        <button type="button" class="gf-chip" data-filter="degree">For your degree</button>
+                        <button type="button" class="gf-chip" data-filter="match">Good match</button>
+                    </div>
+                </div>
+                {{ form.career_path_id(class="gf-select", **{"aria-label": "Career path"}) }}
+                {% for e in form.career_path_id.errors %}<p class="gf-error">{{ e }}</p>{% endfor %}
+                <div class="gf-cards" id="gfCards">
+                    <button type="button" class="gf-card custom" data-id="0" data-title="Custom goal" data-match="0" data-fit="0" data-search="custom goal my own" data-have="[]" data-missing="[]">
+                        <span class="gf-check"><i class="fa-solid fa-check"></i></span>
+                        <span class="gf-ico"><i class="fa-solid fa-pen-ruler"></i></span>
+                        <strong>Custom goal</strong>
+                        <small>Write your own target</small>
+                    </button>
+                    {% for p in paths %}
+                    <button type="button" class="gf-card" style="--i: {{ loop.index0 }}" data-id="{{ p.id }}" data-title="{{ p.title }}" data-match="{{ p.match }}" data-fit="{{ p.degree_fit }}"
+                            data-search="{{ (p.title ~ ' ' ~ p.skills|join(' '))|lower }}" data-have='{{ p.have|tojson }}' data-missing='{{ p.missing|tojson }}'>
+                        <span class="gf-check"><i class="fa-solid fa-check"></i></span>
+                        <span class="gf-top"><span class="gf-domain">{{ (p.domain or 'other')|replace('_', ' ')|title }}</span>{% if p.degree_fit %}<span class="gf-fit" title="Fits your degree"><i class="fa-solid fa-graduation-cap"></i></span>{% endif %}</span>
+                        <strong>{{ p.title }}</strong>
+                        <span class="gf-bar"><i style="--w: {{ p.match }}%"></i></span>
+                        <small>{{ p.match }}% skill match</small>
+                    </button>
+                    {% endfor %}
+                </div>
+                <p class="gf-empty" hidden>No paths match your search.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="gf-step">
+                <div class="gf-step-head"><span class="gf-num">2</span><div><h2>Make it yours</h2><p>Optional details that appear on your goals page.</p></div></div>
+                <div class="gf-field" id="gfCustomWrap">
+                    {{ form.custom_title.label(class="gf-label") }}
+                    {{ form.custom_title(class="gf-input", placeholder="e.g. Become a data analyst") }}
+                    {% for e in form.custom_title.errors %}<p class="gf-error">{{ e }}</p>{% endfor %}
+                </div>
+                <div class="gf-field">
+                    {{ form.description.label(class="gf-label") }}
+                    {{ form.description(class="gf-input", rows="4", maxlength="500", placeholder="Why does this goal matter to you?") }}
+                    <span class="gf-count" id="gfCount">0 / 500</span>
+                    {% for e in form.description.errors %}<p class="gf-error">{{ e }}</p>{% endfor %}
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="gf-step">
+                <div class="gf-step-head"><span class="gf-num">3</span><div><h2>Pick a target date</h2><p>A date makes the goal real.</p></div></div>
+                <div class="gf-field">
+                    {{ form.target_date.label(class="gf-label") }}
+                    {{ form.target_date(class="gf-input", type="date") }}
+                    {% for e in form.target_date.errors %}<p class="gf-error">{{ e }}</p>{% endfor %}
+                    <div class="gf-chips quick" role="group" aria-label="Quick dates">
+                        <button type="button" class="gf-chip" data-months="3">3 months</button>
+                        <button type="button" class="gf-chip" data-months="6">6 months</button>
+                        <button type="button" class="gf-chip" data-months="12">1 year</button>
+                        <button type="button" class="gf-chip" data-months="24">2 years</button>
+                    </div>
+                    <p class="gf-days" id="gfDays"></p>
+                </div>
+            </div>
+        </div>
+
+        <aside class="gf-side">
+            <div class="gf-summary" id="gfSummary">
+                <span class="gf-eyebrow small">Your goal</span>
+                <h3 id="gfSumTitle">Choose a path</h3>
+                <div class="gf-meter" id="gfMeter" hidden>
+                    <div class="gf-meter-top"><span>Skill match</span><b id="gfSumMatch">0%</b></div>
+                    <div class="gf-bar big"><i id="gfSumBar"></i></div>
+                </div>
+                <div class="gf-block" id="gfHaveBlock" hidden><small>Skills you have</small><div class="gf-tags have" id="gfHave"></div></div>
+                <div class="gf-block" id="gfMissBlock" hidden><small>Skills to learn</small><div class="gf-tags" id="gfMiss"></div></div>
+                <p class="gf-pace" id="gfPace"></p>
+                <button type="submit" class="gf-submit" id="gfSubmit"><span>{% if is_update %}Save changes{% else %}Save goal{% endif %}</span> <i class="fa-solid fa-arrow-right"></i></button>
+                <a class="gf-cancel" href="{{ url_for('goals') }}">Cancel</a>
+            </div>
+        </aside>
+    </form>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/goal-form.js') }}"></script>
+{% endblock %}

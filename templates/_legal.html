@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{# Shared layout for Privacy Policy / Terms. Works signed in or out. #}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/legal.css', v='1') }}">
+{% endblock %}
+
+{% block page_content %}{% block legal_shell %}
+<main class="legal">
+  <article class="legal-card">
+    <header class="legal-head">
+      <h1>{% block legal_title %}{% endblock %}</h1>
+      <p class="legal-meta">Last updated: {{ last_updated }}</p>
+      <nav class="legal-tabs" aria-label="Legal pages">
+        <a href="{{ url_for('privacy') }}" {% if request.endpoint == 'privacy' %}aria-current="page"{% endif %}>Privacy Policy</a>
+        <a href="{{ url_for('terms') }}" {% if request.endpoint == 'terms' %}aria-current="page"{% endif %}>Terms of Service</a>
+      </nav>
+    </header>
+    <div class="legal-body">
+      {% block legal_body %}{% endblock %}
+    </div>
+    <footer class="legal-foot">
+      Questions about this page?
+      {% if contact_email %}Contact <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.{% else %}Contact the site operator.{% endif %}
+      <a class="legal-back" href="{{ url_for('index') }}">&larr; Back to Career Compass</a>
+    </footer>
+  </article>
+</main>
+{% endblock %}{% endblock %}
+
+{% block content %}{{ self.legal_shell() }}{% endblock %}

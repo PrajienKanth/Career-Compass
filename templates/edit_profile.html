@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile — Career Compass{% endblock %}
+
+{% macro errors(field) %}{% for e in field.errors %}<div class="field-error">{{ e }}</div>{% endfor %}{% endmacro %}
+
+{% block content %}
+<div class="pro form-pro">
+
+    <header class="pro-head">
+        <div>
+            <h1>Edit profile</h1>
+            <p>Your details are used to recommend careers and courses.</p>
+        </div>
+    </header>
+
+    <form method="POST" enctype="multipart/form-data" id="editProfileForm">
+        {{ form.csrf_token }}
+
+        <!-- Photo comes first -->
+        <section class="card-pro photo-block" id="photo">
+            <div class="photo-frame">
+                <div class="photo-circle" id="photoPreview" data-initial="{{ me.username[:1]|upper }}">
+                    {% if photo_file %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ photo_file) }}" alt="Your profile photo">
+                    {% else %}
+                    <span>{{ me.username[:1]|upper }}</span>
+                    {% endif %}
+                </div>
+                <button type="button" class="cc-avatar-edit" id="photoEdit" aria-label="Edit photo" title="Edit photo"><i class="fa-solid fa-pen"></i></button>
+            </div>
+            <button type="button" class="btn-pro" id="photoChoose"><i class="fa-solid fa-arrow-up-from-bracket"></i> Choose or upload photo</button>
+            <p class="muted" id="photoNote" role="status">JPG, PNG, GIF or WEBP. You can crop and rotate before saving.</p>
+            <input type="file" name="profile_photo" id="photoOutput" hidden>
+            <input type="file" id="photoSource" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+            <input type="hidden" name="remove_photo" id="photoRemoveFlag" value="">
+        </section>
+
+        <section class="card-pro">
+            <h2>Personal information</h2>
+            <div class="fields">
+                <div class="field">{{ form.username.label }}{{ form.username(autocomplete="username") }}{{ errors(form.username) }}</div>
+                <div class="field">{{ form.email.label }}{{ form.email(autocomplete="email") }}{{ errors(form.email) }}</div>
+                <div class="field">{{ form.date_of_birth.label }}{{ form.date_of_birth() }}{{ errors(form.date_of_birth) }}</div>
+            </div>
+        </section>
+
+        <section class="card-pro">
+            <h2>Education</h2>
+            <div class="fields">
+                <div class="field">{{ form.degree.label }}{{ form.degree() }}{{ errors(form.degree) }}</div>
+                <div class="field">
+                    {{ form.academic_domain.label }}{{ form.academic_domain(list="branchList", placeholder="e.g. Computer Science, ECE") }}
+                    <datalist id="branchList">{% for b in branch_options %}<option value="{{ b }}">{% endfor %}</datalist>
+                    {{ errors(form.academic_domain) }}
+                </div>
+                <div class="field full">{{ form.specialization.label }}{{ form.specialization(placeholder="e.g. Artificial Intelligence") }}{{ errors(form.specialization) }}</div>
+            </div>
+        </section>
+
+        <section class="card-pro" id="skills">
+            <h2>Skills</h2>
+            <p class="muted">Pick from the list, or type your own and press Enter.</p>
+            <div class="skill-picker fields" id="skillPicker" data-options='{{ skill_options|tojson }}'>
+                <div class="field full">
+                    <label for="skillSearch">Add a skill</label>
+                    <div class="skill-picker">
+                        <input type="text" id="skillSearch" role="combobox" aria-expanded="false" aria-controls="skillList" aria-autocomplete="list" autocomplete="off" maxlength="40" placeholder="Search skills (e.g. Python)">
+                        <ul class="skill-list" id="skillList" role="listbox" hidden></ul>
+                    </div>
+                    <div class="cc-tags" id="skillTags" style="margin-top: 12px" aria-live="polite">
+                        {% for s in selected_skills %}<span class="cc-tag" data-skill="{{ s }}">{{ s }}</span>{% endfor %}
+                    </div>
+                    {{ errors(form.skills) }}
+                </div>
+            </div>
+            {{ form.skills(id="skillValue") }}
+        </section>
+
+        <section class="card-pro">
+            <h2>Interests and activities</h2>
+            <div class="fields">
+                <div class="field full">{{ form.sports_achievements.label }}{{ form.sports_achievements(rows=3, maxlength=500) }}{{ errors(form.sports_achievements) }}</div>
+                <div class="field full">{{ form.extracurricular.label }}{{ form.extracurricular(rows=3, maxlength=500) }}{{ errors(form.extracurricular) }}</div>
+                <div class="field full">{{ form.hobbies.label }}{{ form.hobbies(rows=3, maxlength=500) }}{{ errors(form.hobbies) }}</div>
+            </div>
+        </section>
+
+        <div class="save-bar">
+            <a class="muted" href="{{ url_for('profile_details') }}">More details: name, GPA, links</a>
+            <a class="btn-pro" href="{{ url_for('profile') }}">Cancel</a>
+            <button type="submit" class="btn-pro primary">Save changes</button>
+        </div>
+    </form>
+
+    <dialog class="cc-modal" id="photoModal" aria-labelledby="photoModalTitle">
+        <header>
+            <h2 id="photoModalTitle">Profile photo</h2>
+            <button type="button" class="cc-x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="cc-drop" id="photoDrop">
+            <i class="fa-regular fa-image fa-2x" aria-hidden="true"></i>
+            <span>Drag a photo here, or</span>
+            <button type="button" class="btn-pro primary" data-pick>Choose or upload photo</button>
+        </div>
+        <div id="photoCrop" hidden>
+            <div class="cc-stage" id="photoStage"><canvas id="photoCanvas" width="640" height="640" aria-label="Drag to position your photo" tabindex="0"></canvas></div>
+            <label class="cc-control"><span>Zoom</span><input type="range" id="photoZoom" min="1" max="4" step="0.01" value="1"></label>
+            <label class="cc-control"><span>Straighten</span><input type="range" id="photoTilt" min="-45" max="45" step="1" value="0"></label>
+            <div class="cc-row">
+                <button type="button" class="btn-pro small" data-turn="-1"><i class="fa-solid fa-rotate-left"></i> Rotate left</button>
+                <button type="button" class="btn-pro small" data-turn="1"><i class="fa-solid fa-rotate-right"></i> Rotate right</button>
+                <button type="button" class="btn-pro small" id="photoReset">Reset</button>
+            </div>
+            <div class="cc-row">
+                <button type="button" class="btn-pro" data-pick>Choose another</button>
+                <button type="button" class="btn-pro primary" id="photoSet">Set photo</button>
+            </div>
+        </div>
+        <div class="cc-row"><button type="button" class="btn-pro small" id="photoRemove" {% if not photo_file %}hidden{% endif %}>Remove current photo</button></div>
+        <p class="cc-error" id="photoError" role="alert" hidden></p>
+    </dialog>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/photo-editor.js', v='1') }}"></script>
+<script src="{{ url_for('static', filename='js/skill-picker.js', v='1') }}"></script>
+{% endblock %}

@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Career Compass{% endblock %}
+
+{% macro detail(data, title, empty, url, action) %}
+<p class="kpi-more-title">{{ title }}</p>
+{% if data['items'] %}
+<ul>{% for row in data['items'] %}<li><span>{{ row.name }}</span><em class="{{ 'good' if row.good else 'warn' }}">{{ row.value }}</em></li>{% endfor %}</ul>
+{% if data.more %}<p class="muted">+{{ data.more }} more</p>{% endif %}
+{% else %}<p class="muted">{{ empty }}</p>{% endif %}
+<a href="{{ url }}">{{ action }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+{% endmacro %}
+
+{% block content %}
+{% set a = analytics %}
+<div class="pro">
+
+    <header class="welcome">
+        <div class="welcome-copy">
+            <span class="welcome-badge"><i></i> Personal career workspace</span>
+            <h1>Welcome back, <span>{{ current_user.username }}</span> 👋</h1>
+            <p>Your career journey is already in motion.
+                {% if cards %}You have <b id="noticeCount">{{ cards|length }}</b> suggestions on what to study and improve.{% else %}You are all caught up. Keep it going.{% endif %}</p>
+            <div class="pro-actions">
+                <a class="btn-pro primary" href="{{ url_for('career_paths') }}"><i class="fa-solid fa-route"></i> Explore careers <i class="fa-solid fa-arrow-right"></i></a>
+                <a class="btn-pro" href="{{ url_for('ai_advisor') }}"><i class="fa-solid fa-wand-magic-sparkles"></i> Ask AI advisor</a>
+            </div>
+            <span class="status-pill {{ a.status.tone }}" title="Based on active days in the last 14 days">
+                <i class="fa-solid {{ a.status.icon }}" aria-hidden="true"></i>
+                {{ a.status.label }} &middot; {{ a.active_14 }} of last 14 days
+            </span>
+        </div>
+        <div class="welcome-art">
+            <img src="{{ url_for('static', filename='images/dashboard-hero.svg') }}" alt="" width="420" height="340">
+            {% if photo_file %}
+            <img class="welcome-photo" src="{{ url_for('static', filename='uploads/' ~ photo_file) }}" alt="Your profile photo">
+            {% endif %}
+        </div>
+    </header>
+
+    {% if cards %}
+    <section class="notices" id="next-steps" aria-labelledby="noticeTitle">
+        <div class="card-top">
+            <h2 id="noticeTitle"><i class="fa-solid fa-bell" aria-hidden="true"></i> Recommended for you</h2>
+            <button type="button" class="btn-pro small" id="noticeRestore" hidden>Show dismissed</button>
+        </div>
+        <div class="notice-grid">
+            {% for n in cards %}
+            <article class="notice" data-key="{{ n.key }}" data-tag="{{ n.tag }}">
+                <div class="notice-head">
+                    <span class="notice-icon"><i class="fa-solid {{ n.icon }}" aria-hidden="true"></i></span>
+                    <small class="notice-tag">{{ n.tag }}</small>
+                    {% if loop.first %}<small class="notice-top">Top priority</small>{% endif %}
+                    <button type="button" class="notice-close" aria-label="Dismiss {{ n.title }}"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <h3>{{ n.title }}</h3>
+                <p>{{ n.text }}</p>
+                <a class="notice-action" href="{{ n.url }}">{{ n.action }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <div class="section-title">
+        <small>Your progress</small>
+        <h2>Career overview</h2>
+        <p class="muted">Point at or tap a card to see its details.</p>
+    </div>
+    <section class="grid-pro grid-kpi" aria-label="Career overview">
+        <article class="card-pro kpi violet" tabindex="0" aria-expanded="false">
+            <div class="kpi-top"><span class="kpi-icon"><i class="fa-solid fa-fire" aria-hidden="true"></i></span><small>Streak</small></div>
+            <strong><span data-countup>{{ a.streak }}</span> <em>day{{ '' if a.streak == 1 else 's' }}</em></strong>
+            <b>Current streak</b>
+            <span>Longest: {{ a.longest_streak }} day{{ '' if a.longest_streak == 1 else 's' }}</span>
+            <div class="kpi-more">
+                <p class="kpi-more-title">Last 7 days</p>
+                <div class="week">{% for d in a.details.week %}<span class="{{ 'on' if d.active }}" title="{{ d.name }}: {{ 'active' if d.active else 'no activity' }}">{{ d.day }}</span>{% endfor %}</div>
+            </div>
+        </article>
+        <article class="card-pro kpi cyan" tabindex="0" aria-expanded="false">
+            <div class="kpi-top"><span class="kpi-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span><small>Practice</small></div>
+            <strong><span data-countup>{{ a.solved }}</span></strong>
+            <b>Problems solved</b>
+            <span>{{ a.this_week }} activities this week, {{ a.last_week }} last week</span>
+            <div class="kpi-more">
+                {{ detail(a.details.problems, 'Your problems', 'No problems attempted yet.', url_for('coding_practice'), 'Open coding practice') }}
+            </div>
+        </article>
+        <article class="card-pro kpi green" tabindex="0" aria-expanded="false">
+            <div class="kpi-top"><span class="kpi-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span><small>Aptitude</small></div>
+            <strong><span data-countup>{{ a.test_count }}</span></strong>
+            <b>Tests completed</b>
+            <span>Average: {{ a.test_average ~ '%' if a.test_average is not none else 'no tests yet' }}</span>
+            <div class="kpi-more">
+                {{ detail(a.details.tests, 'Latest scores', 'No tests taken yet.', url_for('aptitude_tests'), 'Open aptitude tests') }}
+            </div>
+        </article>
+        <article class="card-pro kpi orange" tabindex="0" aria-expanded="false">
+            <div class="kpi-top"><span class="kpi-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span><small>Learning</small></div>
+            <strong><span data-countup>{{ a.courses_done }}</span> <em>of {{ a.courses_total }}</em></strong>
+            <b>Courses completed</b>
+            <span>{{ a.courses_total - a.courses_done }} in progress</span>
+            <div class="kpi-more">
+                {{ detail(a.details.courses, 'Your courses', 'No courses yet.', url_for('courses'), 'Open courses') }}
+            </div>
+        </article>
+    </section>
+
+    <div class="grid-pro grid-main">
+        <section class="card-pro">
+            <div class="card-top">
+                <h2>Student activity</h2>
+                <span>{{ a.active_30 }} active day{{ '' if a.active_30 == 1 else 's' }} in the last 30</span>
+            </div>
+            <div class="heat-scroll">
+                <div class="heat" role="img" aria-label="Daily activity for the last {{ a.heatmap|length }} weeks">
+                    <div class="heat-col heat-days" aria-hidden="true"><b></b><b>Mon</b><b></b><b>Wed</b><b></b><b>Fri</b><b></b><b></b></div>
+                    {% for week in a.heatmap %}
+                    <div class="heat-col">
+                        <b>{{ week.month }}</b>
+                        {% for day in week.days %}
+                        {% if day %}<i class="cell" data-level="{{ day.level }}" title="{{ day.label }}"></i>{% else %}<i class="cell none"></i>{% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="heat-legend" aria-hidden="true">Less
+                {% for l in range(5) %}<i class="cell" data-level="{{ l }}"></i>{% endfor %}
+                More</div>
+        </section>
+
+        <section class="card-pro">
+            <div class="card-top"><h2>Last 30 days</h2><span>{{ a.total_30 }} total</span></div>
+            <ul class="rows">
+                {% for item in a.breakdown %}
+                <li class="row-pro">
+                    <span class="row-icon"><i class="fa-solid {{ item.icon }}" aria-hidden="true"></i></span>
+                    <div class="grow"><strong>{{ item.label }}</strong><div class="meter"><i style="width: {{ item.width }}%"></i></div></div>
+                    <span class="row-end">{{ item.count }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+
+    <div class="grid-pro grid-main">
+        <section class="card-pro">
+            <div class="card-top"><h2>Weekly activity</h2><span>Week starting</span></div>
+            <div class="bars" role="img" aria-label="Activities per week: {% for w in a.weeks %}{{ w.label }} {{ w.total }}{{ ', ' if not loop.last }}{% endfor %}">
+                {% for w in a.weeks %}
+                <div class="bar {{ 'now' if w.current }}" title="Week of {{ w.label }}: {{ w.total }}">
+                    <div class="bar-track">
+                        <span class="bar-value">{{ w.total }}</span>
+                        <i style="height: {{ (w.height * 0.8)|round|int }}%"></i>
+                    </div>
+                    <small>{{ w.label }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="card-pro">
+            <div class="card-top"><h2>Recent activity</h2></div>
+            {% if a.recent %}
+            <ul class="rows">
+                {% for item in a.recent[:5] %}
+                <li class="row-pro">
+                    <span class="row-icon"><i class="fa-solid {{ item.icon }}" aria-hidden="true"></i></span>
+                    <div class="grow"><strong>{{ item.title }}</strong><span>{{ item.when }}</span></div>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="muted">Nothing yet. Solve a problem, take a test or enroll in a course and it shows up here.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <div class="grid-pro">
+        <section class="card-pro">
+            <div class="card-top"><h2>Career goals</h2><a href="{{ url_for('goals') }}">View all</a></div>
+            {% if a.goals %}
+            <ul class="rows">
+                {% for g in a.goals %}
+                <li class="row-pro">
+                    <div class="grow"><strong>{{ g.title }}</strong><div class="meter"><i style="width: {{ g.progress }}%"></i></div></div>
+                    <span class="row-end">{{ g.progress }}%</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="muted">No goal yet.</p>
+            <p style="margin-top: 12px"><a class="btn-pro small" href="{{ url_for('new_career_goal') }}">Set a goal</a></p>
+            {% endif %}
+
+            <div class="card-top" style="margin: 24px 0 12px"><h2>Your skills</h2><a href="{{ url_for('edit_profile') }}#skills">Edit</a></div>
+            {% if skills %}
+            <div class="cc-tags">{% for s in skills %}<span class="cc-tag">{{ s }}</span>{% endfor %}</div>
+            {% else %}
+            <p class="muted">Add skills to get better recommendations.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <div class="grid-pro grid-half">
+        <section class="card-pro" id="degree-reco">
+            <div class="card-top"><h2>Careers for your degree</h2><a href="{{ url_for('career_paths') }}">All careers</a></div>
+            {% if degree_reco.state == 'ok' and degree_reco.careers %}
+            <ul class="rows">
+                {% for c in degree_reco.careers %}
+                <li class="row-pro">
+                    <div class="grow"><strong>{{ c.title }}</strong><span>{{ c.reason }}</span><div class="meter"><i style="width: {{ c.match }}%"></i></div></div>
+                    <span class="row-end">{{ c.match }}% match</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="muted">Add your degree and branch to see careers that fit.</p>
+            <p style="margin-top: 12px"><a class="btn-pro small" href="{{ url_for('edit_profile') }}">Add degree</a></p>
+            {% endif %}
+        </section>
+
+        <section class="card-pro" id="picked-for-you">
+            <div class="card-top"><h2>Recommended courses</h2><a href="{{ url_for('courses') }}">All courses</a></div>
+            {% set picks = [] %}
+            {% for r in recommendations %}{% set _ = picks.append((r.id, r.title, r.reason)) %}{% endfor %}
+            {% if not picks and degree_reco.state == 'ok' %}
+            {% for c in degree_reco.courses[:3] %}{% set _ = picks.append((c.id, c.title, 'Fits your branch')) %}{% endfor %}
+            {% endif %}
+            {% if picks %}
+            <ul class="rows">
+                {% for id, title, reason in picks %}
+                <li class="row-pro">
+                    <span class="row-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                    <div class="grow"><strong>{{ title }}</strong><span>{{ reason }}</span></div>
+                    <form method="POST" action="{{ url_for('toggle_enrollment', course_id=id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn-pro small">Enroll</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="muted">Add skills to see courses picked for you.</p>
+            {% endif %}
+        </section>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/notices.js', v='1') }}"></script>
+<script>
+    /* on narrow screens, show the newest weeks first */
+    document.querySelectorAll(".heat-scroll").forEach(function (el) { el.scrollLeft = el.scrollWidth; });
+</script>
+{% endblock %}

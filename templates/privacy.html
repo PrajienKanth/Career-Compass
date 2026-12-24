@@ -1,0 +1,49 @@
+{% extends "_legal.html" %}
+{% block legal_title %}Privacy Policy{% endblock %}
+{% block legal_body %}
+
+<p class="legal-note">This policy describes what Career Compass actually collects and does. {{ operator_name[:1]|upper ~ operator_name[1:] }} is responsible for your data. If you run your own copy of this software, review and adapt this text for your location and situation before launch.</p>
+
+<h2>1. What we collect</h2>
+<ul>
+  <li><strong>Account data:</strong> username, email address, and your password stored only as a one-way hash (we cannot read your password).</li>
+  <li><strong>Profile data you choose to add:</strong> profile photo, date of birth, academic domain, specialization, sports achievements, extracurricular activities and hobbies.</li>
+  <li><strong>Learning and activity data:</strong> self-rated skills, saved courses, aptitude test results, coding practice submissions (the code you submit and its result), recommendation interactions, and your AI Advisor chat history.</li>
+  <li><strong>Technical and security data:</strong> a session cookie, your last-login time, when you accepted these terms, and short-lived one-time codes (stored as hashes) used for email verification and password reset. Your IP address is processed to apply rate limits and may appear in server logs.</li>
+</ul>
+
+<h2>2. How we use it</h2>
+<ul>
+  <li>To run your account, sign you in and keep it secure.</li>
+  <li>To recommend careers and courses based on your profile and skills.</li>
+  <li>To provide AI Advisor answers and run code you submit for practice.</li>
+  <li>To send service emails: verification and reset codes, a welcome email, a notice if someone tries to register your address, and a "welcome back" email after a long absence. We do not send marketing email.</li>
+</ul>
+
+<h2>3. Who receives data</h2>
+<ul>
+  <li><strong>AI provider (Google Gemini):</strong> when you use the AI Advisor, your message, recent chat history and a summary of your skills, academic domain, specialization, aptitude scores, coding progress and saved course titles are sent to Google to generate a reply. Your username and email are <em>not</em> sent. Do not put sensitive personal information in chat.</li>
+  <li><strong>Email service:</strong> your email address and the message content are passed to the SMTP provider configured by the operator{% if not mail_enabled %} (email is not configured on this server right now){% endif %}.</li>
+  <li><strong>Content delivery networks:</strong> pages load fonts, icons and scripts from third-party CDNs (such as jsDelivr, cdnjs, unpkg and Google Fonts). Those services can see your IP address and browser details when they serve files.</li>
+  <li>We do not sell your data. We disclose it if required by law.</li>
+</ul>
+
+<h2>4. Cookies</h2>
+<p>We use a strictly necessary session cookie to keep you signed in (and a "remember me" cookie if you choose it). We do not use advertising or analytics cookies.</p>
+
+<h2>5. Retention and your controls</h2>
+<ul>
+  <li>Sign in and open <strong>Account &amp; Privacy</strong> to clear your AI chat history or <strong>delete your account</strong>. Deleting removes your profile, skills, courses, submissions, test results, chats and your uploaded photo.</li>
+  <li>One-time codes expire within 10 minutes. Backups or server logs kept by the operator may hold data for a limited time after deletion.</li>
+  <li>You can edit your profile data at any time. To ask for a copy of your data or for help, contact the operator (see the bottom of this page).</li>
+</ul>
+
+<h2>6. Security</h2>
+<p>Passwords are hashed, forms are protected against cross-site request forgery, sign-in and code attempts are rate limited, and changing your password signs out your other sessions. No system is perfectly secure, so please use a strong, unique password.</p>
+
+<h2>7. Children</h2>
+<p>Career Compass is not intended for children under 13 (or the minimum age in your country). Do not create an account if you are below that age.</p>
+
+<h2>8. Changes</h2>
+<p>We may update this policy. The date at the top shows the latest version; significant changes will be announced on the site.</p>
+{% endblock %}

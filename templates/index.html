@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Career Compass — Find your career direction{% endblock %}
+{% block body_class %}landing{% endblock %}
+{% block guest_brand %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+{% endblock %}
+
+{% block page_content %}
+<div class="lp" id="top">
+    <div class="lp-bg" aria-hidden="true"><i class="lp-orb o1"></i><i class="lp-orb o2"></i><i class="lp-orb o3"></i><div class="lp-grid"></div></div>
+
+    <nav class="lp-nav" id="lpNav">
+        <a href="#top" class="lp-brand"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="34" height="34"><span>Career Compass</span></a>
+        <div class="lp-nav-links">
+            <a href="#features">Features</a><a href="#how">How it works</a><a href="#numbers">Numbers</a>
+        </div>
+        <div class="lp-nav-cta">
+            <a class="lp-btn ghost" href="{{ url_for('login') }}">Log in</a>
+            <a class="lp-btn solid" href="{{ url_for('register') }}">Get started</a>
+        </div>
+    </nav>
+
+    <header class="lp-hero">
+        <div class="lp-hero-copy">
+            <span class="lp-pill" data-reveal><i class="fa-solid fa-compass"></i> Your personal career workspace</span>
+            <h1 data-reveal style="--d:.08s">Find your path to become a <span class="lp-type" id="lpType" data-words='["Software Developer","Data Scientist","Web Developer","AI Engineer","Cloud Architect"]'>Software Developer</span><i class="lp-caret"></i></h1>
+            <p data-reveal style="--d:.16s">Match your skills with real careers, follow step-by-step roadmaps, practice coding and aptitude tests, and ask an AI advisor, all in one place.</p>
+            <div class="lp-cta" data-reveal style="--d:.24s">
+                <a class="lp-btn solid big" href="{{ url_for('register') }}">Start free <i class="fa-solid fa-arrow-right"></i></a>
+                <a class="lp-btn ghost big" href="#how">See how it works</a>
+            </div>
+            <ul class="lp-trust" data-reveal style="--d:.32s">
+                <li><i class="fa-solid fa-circle-check"></i> No credit card</li>
+                <li><i class="fa-solid fa-circle-check"></i> Skill-based matching</li>
+                <li><i class="fa-solid fa-circle-check"></i> Works on phone</li>
+            </ul>
+        </div>
+
+        <div class="lp-hero-art" id="lpArt" aria-hidden="true">
+            <div class="lp-card c1" data-depth="18">
+                <div class="lp-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="bg"/><circle cx="22" cy="22" r="18" class="fg" data-pct="87"/></svg><b data-count="87" data-suffix="%">0%</b></div>
+                <div><small>Career match</small><strong>Web Developer</strong></div>
+            </div>
+            <div class="lp-card c2" data-depth="30">
+                <small>Skills to learn</small>
+                <div class="lp-chips"><span>algorithms</span><span>databases</span><span class="ok"><i class="fa-solid fa-check"></i> python</span></div>
+            </div>
+            <div class="lp-card c3" data-depth="10">
+                <i class="fa-solid fa-route"></i>
+                <div><small>Next step</small><strong>Open your roadmap</strong></div>
+                <span class="lp-bar"><i></i></span>
+            </div>
+            <div class="lp-phone"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <div class="lp-marquee" aria-hidden="true"><div class="lp-track">
+        {% for _ in range(2) %}{% for s in ['Python','JavaScript','SQL','React','Machine Learning','Data Structures','Algorithms','Web Development','Cloud','Design','Communication','Problem Solving'] %}<span><i class="fa-solid fa-bolt"></i> {{ s }}</span>{% endfor %}{% endfor %}
+    </div></div>
+
+    <section class="lp-section" id="features">
+        <h2 data-reveal>Everything a student needs, <span class="grad">connected</span></h2>
+        <p class="lp-sub" data-reveal>Each tool feeds the next, so you always know what to do now.</p>
+        <div class="lp-features">
+            {% set items = [
+              ('fa-bullseye','Career matching','See how your skills match each career, plus exactly which skills you still need.'),
+              ('fa-map-location-dot','Learning roadmaps','Four clear stages per role, with the skills you already have ticked off.'),
+              ('fa-wand-magic-sparkles','AI advisor','Ask about careers, courses and study plans and get answers based on your profile.'),
+              ('fa-code','Coding practice','Solve problems in a real editor with line numbers, auto-indent and instant results.'),
+              ('fa-brain','Aptitude tests','Logical, verbal, quantitative and technical tests with explanations.'),
+              ('fa-book-open','Courses','Pick courses for a missing skill. Finish one and the skill joins your profile.')] %}
+            {% for icon, title, text in items %}
+            <article class="lp-feature" data-reveal style="--d: {{ loop.index0 * 0.07 }}s">
+                <span class="lp-ico"><i class="fa-solid {{ icon }}"></i></span>
+                <h3>{{ title }}</h3><p>{{ text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="lp-section" id="how">
+        <h2 data-reveal>From “what now?” to <span class="grad">a plan</span> in 4 steps</h2>
+        <ol class="lp-steps" id="lpSteps">
+            {% for n, t, d in [(1,'Add your skills','Type them or rate yourself with sliders.'),(2,'See your matches','Careers ranked by how well they fit you.'),(3,'Close the gaps','Follow roadmaps, courses and practice.'),(4,'Track your progress','Set a goal and watch your match grow.')] %}
+            <li data-reveal style="--d: {{ loop.index0 * 0.12 }}s"><span class="n">{{ n }}</span><h3>{{ t }}</h3><p>{{ d }}</p></li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    <section class="lp-section lp-numbers" id="numbers">
+        <div class="lp-stat" data-reveal><b data-count="{{ stats.courses }}">0</b><span>Courses</span></div>
+        <div class="lp-stat" data-reveal style="--d:.08s"><b data-count="{{ stats.careers }}">0</b><span>Career paths</span></div>
+        <div class="lp-stat" data-reveal style="--d:.16s"><b data-count="{{ stats.problems }}">0</b><span>Coding problems</span></div>
+        <div class="lp-stat" data-reveal style="--d:.24s"><b data-count="{{ stats.questions }}">0</b><span>Aptitude questions</span></div>
+    </section>
+
+    <section class="lp-final" data-reveal>
+        <h2>Ready to find your direction?</h2>
+        <p>Create your free account and get your first career match in a minute.</p>
+        <a class="lp-btn solid big" href="{{ url_for('register') }}">Create my account <i class="fa-solid fa-arrow-right"></i></a>
+    </section>
+
+    <footer class="lp-footer">
+        <span>© Career Compass</span>
+        <span><a href="{{ url_for('privacy') }}">Privacy</a> · <a href="{{ url_for('terms') }}">Terms</a> · <a href="{{ url_for('login') }}">Log in</a></span>
+    </footer>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+{% endblock %}

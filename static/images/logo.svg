@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Career Compass">
+  <defs>
+    <linearGradient id="ccBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset=".55" stop-color="#5b5bf0"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="ccNeedleN" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#fb7a3c"/>
+    </linearGradient>
+    <linearGradient id="ccShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ccBg)"/>
+  <path d="M0 16A16 16 0 0 1 16 0h32a16 16 0 0 1 16 16v16H0Z" fill="url(#ccShine)"/>
+  <circle cx="32" cy="32" r="21.5" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="2.6"/>
+  <g stroke="#fff" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round">
+    <path d="M32 7.5v4.2M32 52.3v4.2M7.5 32h4.2M52.3 32h4.2"/>
+  </g>
+  <g transform="rotate(38 32 32)">
+    <path d="M32 14 38.2 32 32 30.2 25.8 32Z" fill="url(#ccNeedleN)"/>
+    <path d="M32 50 25.8 32 32 33.8 38.2 32Z" fill="#fff" fill-opacity=".95"/>
+  </g>
+  <circle cx="32" cy="32" r="3.4" fill="#fff"/>
+  <circle cx="32" cy="32" r="1.4" fill="#5b5bf0"/>
+</svg>
